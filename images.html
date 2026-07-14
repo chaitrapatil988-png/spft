@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Assets — Anchorpoint Systems</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --emerald: #f72585;
+      --violet: #7b2ff7;
+      --bg: #080810;
+      --card-bg: rgba(255,255,255,0.025);
+      --border: rgba(255,255,255,0.07);
+    }
+
+    body {
+      background: var(--bg);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+    }
+
+    /* ── Header ── */
+    .page-header {
+      padding: 3rem 4rem 2rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 2rem;
+      background: linear-gradient(180deg, rgba(123,47,247,0.06) 0%, transparent 100%);
+    }
+    .header-left h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 0.5rem;
+    }
+    .header-left h1 span {
+      background: linear-gradient(135deg, var(--emerald), var(--violet));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .header-left p {
+      color: rgba(255,255,255,0.45);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+    .header-stats {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .hstat {
+      text-align: center;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem 1.5rem;
+    }
+    .hstat strong {
+      display: block;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--emerald), var(--violet));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hstat span {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.4);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 0.2rem;
+      display: block;
+    }
+
+    /* ── Back button ── */
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.6rem 1.2rem;
+      border-radius: 10px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: rgba(255,255,255,0.6);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      margin-bottom: 1.2rem;
+      width: fit-content;
+    }
+    .back-btn:hover { border-color: var(--emerald); color: #fff; }
+
+    /* ── Filter Bar ── */
+    .filter-bar {
+      padding: 1.8rem 4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+    }
+    .filter-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.3);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-right: 0.4rem;
+    }
+    .filter-btn {
+      padding: 0.45rem 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: rgba(255,255,255,0.5);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: linear-gradient(135deg, rgba(247,37,133,0.15), rgba(123,47,247,0.15));
+      border-color: rgba(247,37,133,0.4);
+      color: #fff;
+    }
+
+    /* ── Gallery Grid ── */
+    .gallery {
+      padding: 2.5rem 4rem 5rem;
+    }
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.25);
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      margin-bottom: 1.2rem;
+      margin-top: 2.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .img-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* ── Image Card ── */
+    .img-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      position: relative;
+    }
+    .img-card:hover {
+      border-color: rgba(247,37,133,0.35);
+      transform: translateY(-5px);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.5), 0 0 30px rgba(123,47,247,0.08);
+    }
+    .img-card .thumb-wrap {
+      position: relative;
+      overflow: hidden;
+      height: 200px;
+    }
+    .img-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .img-card:hover img { transform: scale(1.04); }
+    .img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(8,8,16,0.85) 100%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding: 1rem;
+    }
+    .img-card:hover .img-overlay { opacity: 1; }
+    .overlay-expand {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.2);
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .img-meta {
+      padding: 1.2rem 1.4rem;
+    }
+    .img-filename {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .img-usage {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 0.8rem;
+    }
+    .usage-tag {
+      padding: 0.2rem 0.55rem;
+      border-radius: 50px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      border: 1px solid;
+    }
+    .usage-tag.index   { background: rgba(247,37,133,0.1); color: var(--emerald); border-color: rgba(247,37,133,0.2); }
+    .usage-tag.about   { background: rgba(56,189,248,0.1); color: #38bdf8; border-color: rgba(56,189,248,0.2); }
+    .usage-tag.services{ background: rgba(123,47,247,0.1); color: #a78bfa; border-color: rgba(123,47,247,0.2); }
+    .usage-tag.tech    { background: rgba(245,158,11,0.1); color: #f59e0b; border-color: rgba(245,158,11,0.2); }
+    .usage-tag.dashboard{ background: rgba(34,197,94,0.1); color: #22c55e; border-color: rgba(34,197,94,0.2); }
+    .img-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.25);
+      border-top: 1px solid var(--border);
+      padding-top: 0.7rem;
+      margin-top: 0.1rem;
+    }
+
+    /* ── Lightbox ── */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(8,8,16,0.95);
+      backdrop-filter: blur(20px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .lightbox.open { opacity: 1; pointer-events: all; }
+    .lightbox-inner {
+      max-width: 900px;
+      width: 100%;
+      transform: scale(0.92);
+      transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
+    }
+    .lightbox.open .lightbox-inner { transform: scale(1); }
+    .lightbox img {
+      width: 100%;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      display: block;
+      max-height: 65vh;
+      object-fit: contain;
+    }
+    .lightbox-info {
+      margin-top: 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .lightbox-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+    .lightbox-close {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      color: rgba(255,255,255,0.6);
+      transition: all 0.2s;
+    }
+    .lightbox-close:hover { border-color: var(--emerald); color: #fff; }
+    .lb-close-fixed {
+      position: absolute;
+      top: 1.5rem; right: 1.5rem;
+    }
+
+    /* ── Responsive & Mobile CSS ── */
+    @media (max-width: 1024px) {
+      .page-header { padding: 2rem; flex-direction: column; gap: 1.5rem; }
+      .header-stats { width: 100%; justify-content: space-between; gap: 1rem; }
+      .hstat { flex: 1; padding: 0.8rem 1rem; }
+      .filter-bar { padding: 1.2rem 2rem; }
+      .gallery { padding: 2rem; }
+    }
+
+    @media (max-width: 640px) {
+      .page-header { padding: 1.5rem 1rem; }
+      .header-left h1 { font-size: 1.65rem; }
+      .header-stats { gap: 0.5rem; }
+      .hstat strong { font-size: 1.3rem; }
+      .hstat span { font-size: 0.65rem; }
+      .filter-bar { padding: 1rem; gap: 0.4rem; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .filter-btn { flex-shrink: 0; }
+      .gallery { padding: 1.5rem 1rem 3rem; }
+      .img-grid { grid-template-columns: 1fr; }
+      .lightbox { padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════ HEADER ══════════ -->
+  <div class="page-header">
+    <div class="header-left">
+      <a class="back-btn" href="dashboard.html">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+        Back to Dashboard
+      </a>
+      <h1>Image <span>Assets</span></h1>
+      <p>All image files used across the Anchorpoint Systems website — organized by category with usage context.</p>
+    </div>
+    <div class="header-stats">
+      <div class="hstat"><strong>17</strong><span>Total Images</span></div>
+      <div class="hstat"><strong>7</strong><span>Pages Using</span></div>
+      <div class="hstat"><strong>5</strong><span>Categories</span></div>
+    </div>
+  </div>
+
+  <!-- ══════════ FILTER BAR ══════════ -->
+  <div class="filter-bar">
+    <span class="filter-label">Filter by page:</span>
+    <button class="filter-btn active" data-filter="all" onclick="filterImages('all', this)">All Images</button>
+    <button class="filter-btn" data-filter="index" onclick="filterImages('index', this)">Homepage</button>
+    <button class="filter-btn" data-filter="about" onclick="filterImages('about', this)">About</button>
+    <button class="filter-btn" data-filter="services" onclick="filterImages('services', this)">Services</button>
+    <button class="filter-btn" data-filter="tech" onclick="filterImages('tech', this)">Tech</button>
+    <button class="filter-btn" data-filter="dashboard" onclick="filterImages('dashboard', this)">Dashboard</button>
+  </div>
+
+  <!-- ══════════ GALLERY ══════════ -->
+  <div class="gallery">
+
+    <!-- ─ Hero / Homepage ─ -->
+    <div class="section-title" id="section-hero">Hero &amp; Homepage</div>
+    <div class="img-grid">
+
+      <div class="img-card" data-pages="index" onclick="openLightbox('assets/hero_bright.webp','assets/hero_bright.webp')">
+        <div class="thumb-wrap">
+          <img src="assets/hero_bright.webp" alt="Hero Bright" loading="lazy">
+          <div class="img-overlay">
+            <div class="overlay-expand">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="img-meta">
+          <div class="img-filename">assets/hero_bright.webp</div>
+          <div class="img-usage">
+            <span class="usage-tag index">Homepage</span>
+          </div>
+          <div class="img-footer">
+            <span>Hero slideshow — Slide 1</span>
+            <span>PNG</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="img-card" data-pages="index" onclick="openLightbox('assets/hero_bright_team.webp','assets/hero_bright_team.webp')">
+        <div class="thumb-wrap">
+          <img src="assets/hero_bright_team.webp" alt="Hero Team" loading="lazy">
+          <div class="img-overlay"><div class="overlay-expand"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div></div>
+        </div>
+        <div class="img-meta">
+          <div class="img-filename">assets/hero_bright_team.webp</div>
+          <div class="img-usage"><span class="usage-tag index">Homepage</span></div>
+          <div class="img-footer"><span>Hero slideshow — Slide 2</span><span>PNG</span></div>
+        </div>
+      </div>
+
+      <div class="img-card" data-pages="index" onclick="openLightbox('assets/hero_bright_tech.webp','assets/hero_bright_tech.webp')">
+        <div class="thumb-wrap">
+          <img src="assets/hero_bright_tech.webp" alt="Hero Tech" loading="lazy">
+          <div class="img-overlay"><div class="overlay-expand"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div></div>
+        </div>
+        <div class="img-meta">
+          <div class="img-filename">assets/hero_bright_tech.webp</div>
+          <div class="img-usage"><span class="usage-tag index">Homepage</span></div>
+          <div class="img-footer"><span>Hero slideshow — Slide 3</span><span>PNG</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ─ About ─ -->
+    <div class="section-title" id="section-about">About Page</div>
+    <div class="img-grid">
+
+      <div class="img-card" data-pages="about" onclick="openLightbox('assets/about_team.webp','assets/about_team.webp')">
+        <div class="thumb-wrap">
+          <img src="assets/about_team.webp" alt="About Team" loading="lazy">
+          <div class="img-overlay"><div class="overlay-expand"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div></div>
+        </div>
+        <div class="img-meta">
+          <div class="img-filename">assets/about_team.webp</div>
+          <div class="img-usage">
+            <span class="usage-tag about">About</span>
+            <span class="usage-tag services">Services</span>
+          </div>
+          <div class="img-footer"><span>Engineering team feature</span><span>PNG</span></div>
+        </div>
+      </div>
+
+      <div class="img-card" data-pages="about" onclick="openLightbox('assets/ceo_portrait.webp','assets/ceo_portrait.webp')">
+        <div class="thumb-wrap">
+          <img src="assets/ceo_portrait.webp" alt="CEO Portrait" loading="lazy">
+          <div class="img-overlay"><div class="overlay-expand"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div></div>
+        </div>
+        <div class="img-meta">
+          <div class="img-filename">assets/ceo_portrait.webp</div>
+          <div class="img-usage"><span class="usage-tag about">About</span></div>
+          <div class="img-footer"><span>CEO message section</span><span>PNG</span></div>
+        </div>
+      </div>
+
+      <div class="img-card" data-pages="about" onclick="openLightbox('assets/global_hq.webp','assets/global_hq.webp')">
+        <div class="thumb-wrap">
+          <img src="assets/global_hq.webp" alt="Global HQ" loading="lazy">
+          <div class="img-overlay"><div class="overlay-expand"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div></div>
+        </div>
+        <div class="img-meta">
+          <div class="img-filename">assets/global_hq.webp</div>
+          <div class="img-usage"><span class="usage-tag about">About</span></div>
+          <div class="img-footer"><span>Global Footprint — London HQ</span><span>PNG</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ─ Services & Tech ─ -->
+    <div class="section-title" id="section-services">Services &amp; Tech Pages</div>
+    <div class="img-grid">
+
+      <div class="img-card" data-pages="index services tech dashboard" onclick="openLightbox('assets/global_infra.webp','assets/global_infra.webp')">
+        <div class="thumb-wrap">
+          <img src="assets/global_infra.webp" alt="Global Infrastructure" loading="lazy">
+          <div class="img-overlay"><div class="overlay-expand"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div></div>
+        </div>
+        <div class="img-meta">
+          <div class="img-filename">assets/global_infra.webp</div>
+          <div class="img-usage">
+            <span class="usage-tag index">Homepage</span>
+            <span class="usage-tag services">Services</span>
+            <span class="usage-tag tech">Tech</span>
+          </div>
+          <div class="img-footer"><span>Global Scale Infrastructure</span><span>PNG</span></div>
+        </div>
+      </div>
+
+      <div class="img-card" data-pages="index services tech" onclick="openLightbox('assets/cyber_soc.webp','assets/cyber_soc.webp')">
+        <div class="thumb-wrap">
+          <img src="assets/cyber_soc.webp" alt="Cyber SOC" loading="lazy">
+          <div class="img-overlay"><div class="overlay-expand"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div></div>
+        </div>
+        <div class="img-meta">
+          <div class="img-filename">assets/cyber_soc.webp</div>
+          <div class="img-usage">
+            <span class="usage-tag index">Homepage</span>
+            <span class="usage-tag services">Services</span>
+            <span class="usage-tag tech">Tech</span>
+          </div>
+          <div class="img-footer"><span>Zero-Trust Cybersecurity SOC</span><span>PNG</span></div>
+        </div>
+      </div>
+
+      <div class="img-card" data-pages="services tech" onclick="openLightbox('assets/services_projects.webp','assets/services_projects.webp')">
+        <div class="thumb-wrap">
+          <img src="assets/services_projects.webp" alt="Services Projects" loading="lazy">
+          <div class="img-overlay"><div class="overlay-expand"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div></div>
+        </div>
+        <div class="img-meta">
+          <div class="img-filename">assets/services_projects.webp</div>
+          <div class="img-usage">
+            <span class="usage-tag services">Services</span>
+            <span class="usage-tag tech">Tech</span>
+          </div>
+          <div class="img-footer"><span>Enterprise Architecture card</span><span>PNG</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ─ Projects ─ -->
+    <div class="section-title" id="section-projects">Project Images</div>
+    <div class="img-grid">
+
+      <div class="img-card" data-pages="index services tech dashboard" onclick="openLightbox('assets/project_ecommerce.webp','assets/project_ecommerce.webp')">
+        <div class="thumb-wrap">
+          <img src="assets/project_ecommerce.webp" alt="E-Commerce Project" loading="lazy">
+          <div class="img-overlay"><div class="overlay-expand"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div></div>
+        </div>
+        <div class="img-meta">
+          <div class="img-filename">assets/project_ecommerce.webp</div>
+          <div class="img-usage">
+            <span class="usage-tag index">Homepage</span>
+            <span class="usage-tag services">Services</span>
+            <span class="usage-tag tech">Tech</span>
+            <span class="usage-tag dashboard">Dashboard</span>
+          </div>
+          <div class="img-footer"><span>E-Commerce Platform</span><span>PNG</span></div>
+        </div>
+      </div>
+
+      <div class="img-card" data-pages="index services tech dashboard" onclick="openLightbox('assets/project_ai.webp','assets/project_ai.webp')">
+        <div class="thumb-wrap">
+          <img src="assets/project_ai.webp" alt="AI Project" loading="lazy">
+          <div class="img-overlay"><div class="overlay-expand"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div></div>
+        </div>
+        <div class="img-meta">
+          <div class="img-filename">assets/project_ai.webp</div>
+          <div class="img-usage">
+            <span class="usage-tag index">Homepage</span>
+            <span class="usage-tag services">Services</span>
+            <span class="usage-tag tech">Tech</span>
+            <span class="usage-tag dashboard">Dashboard</span>
+          </div>
+          <div class="img-footer"><span>AI Logistics Network</span><span>PNG</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ─ Service Cards ─ -->
+    <div class="section-title" id="section-service-cards">Service Card Images</div>
+    <div class="img-grid">
+
+      <div class="img-card" data-pages="services dashboard" onclick="openLightbox('assets/service_cloud.webp','assets/service_cloud.webp')">
+        <div class="thumb-wrap">
+          <img src="assets/service_cloud.webp" alt="Cloud Service" loading="lazy">
+          <div class="img-overlay"><div class="overlay-expand"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div></div>
+        </div>
+        <div class="img-meta">
+          <div class="img-filename">assets/service_cloud.webp</div>
+          <div class="img-usage">
+            <span class="usage-tag services">Services</span>
+            <span class="usage-tag dashboard">Dashboard</span>
+          </div>
+          <div class="img-footer"><span>Cloud &amp; DevOps service card</span><span>PNG</span></div>
+        </div>
+      </div>
+
+      <div class="img-card" data-pages="services dashboard" onclick="openLightbox('assets/service_cyber.webp','assets/service_cyber.webp')">
+        <div class="thumb-wrap">
+          <img src="assets/service_cyber.webp" alt="Cyber Service" loading="lazy">
+          <div class="img-overlay"><div class="overlay-expand"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div></div>
+        </div>
+        <div class="img-meta">
+          <div class="img-filename">assets/service_cyber.webp</div>
+          <div class="img-usage">
+            <span class="usage-tag services">Services</span>
+            <span class="usage-tag dashboard">Dashboard</span>
+          </div>
+          <div class="img-footer"><span>Cybersecurity service card</span><span>PNG</span></div>
+        </div>
+      </div>
+
+      <div class="img-card" data-pages="services dashboard" onclick="openLightbox('assets/service_data.webp','assets/service_data.webp')">
+        <div class="thumb-wrap">
+          <img src="assets/service_data.webp" alt="Data Service" loading="lazy">
+          <div class="img-overlay"><div class="overlay-expand"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div></div>
+        </div>
+        <div class="img-meta">
+          <div class="img-filename">assets/service_data.webp</div>
+          <div class="img-usage">
+            <span class="usage-tag services">Services</span>
+            <span class="usage-tag dashboard">Dashboard</span>
+          </div>
+          <div class="img-footer"><span>Data Engineering &amp; AI card</span><span>PNG</span></div>
+        </div>
+      </div>
+
+      <div class="img-card" data-pages="services dashboard" onclick="openLightbox('assets/service_software.webp','assets/service_software.webp')">
+        <div class="thumb-wrap">
+          <img src="assets/service_software.webp" alt="Software Service" loading="lazy">
+          <div class="img-overlay"><div class="overlay-expand"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div></div>
+        </div>
+        <div class="img-meta">
+          <div class="img-filename">assets/service_software.webp</div>
+          <div class="img-usage">
+            <span class="usage-tag services">Services</span>
+            <span class="usage-tag dashboard">Dashboard</span>
+          </div>
+          <div class="img-footer"><span>Custom Software service card</span><span>PNG</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ─ Dashboard ─ -->
+    <div class="section-title" id="section-dashboard">Dashboard-Only Images</div>
+    <div class="img-grid">
+
+      <div class="img-card" data-pages="dashboard" onclick="openLightbox('assets/dashboard_analytics.webp','assets/dashboard_analytics.webp')">
+        <div class="thumb-wrap">
+          <img src="assets/dashboard_analytics.webp" alt="Dashboard Analytics" loading="lazy">
+          <div class="img-overlay"><div class="overlay-expand"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div></div>
+        </div>
+        <div class="img-meta">
+          <div class="img-filename">assets/dashboard_analytics.webp</div>
+          <div class="img-usage"><span class="usage-tag dashboard">Dashboard</span></div>
+          <div class="img-footer"><span>Revenue &amp; Traffic chart widget</span><span>PNG</span></div>
+        </div>
+      </div>
+
+      <div class="img-card" data-pages="dashboard" onclick="openLightbox('assets/dashboard_chart.webp','assets/dashboard_chart.webp')">
+        <div class="thumb-wrap">
+          <img src="assets/dashboard_chart.webp" alt="Dashboard Chart" loading="lazy">
+          <div class="img-overlay"><div class="overlay-expand"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div></div>
+        </div>
+        <div class="img-meta">
+          <div class="img-filename">assets/dashboard_chart.webp</div>
+          <div class="img-usage"><span class="usage-tag dashboard">Dashboard</span></div>
+          <div class="img-footer"><span>Chart visualization asset</span><span>PNG</span></div>
+        </div>
+      </div>
+
+      <div class="img-card" data-pages="dashboard" onclick="openLightbox('assets/dashboard_map.webp','assets/dashboard_map.webp')">
+        <div class="thumb-wrap">
+          <img src="assets/dashboard_map.webp" alt="Dashboard Map" loading="lazy">
+          <div class="img-overlay"><div class="overlay-expand"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div></div>
+        </div>
+        <div class="img-meta">
+          <div class="img-filename">assets/dashboard_map.webp</div>
+          <div class="img-usage"><span class="usage-tag dashboard">Dashboard</span></div>
+          <div class="img-footer"><span>Global Infrastructure map widget</span><span>PNG</span></div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+    <!-- Footer Placeholder -->
+    <div id="footer-placeholder"></div>
+    <script src="footer.js"></script>
+
+  <!-- ══════════ LIGHTBOX ══════════ -->
+  <div class="lightbox" id="lightbox" onclick="closeLightboxOnBg(event)">
+    <div class="lightbox-inner">
+      <img id="lb-img" src="" alt="">
+      <div class="lightbox-info">
+        <div class="lightbox-name" id="lb-name"></div>
+        <div class="lightbox-close" onclick="closeLightbox()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ── Filter ──
+    function filterImages(filter, btn) {
+      // update button states
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const cards = document.querySelectorAll('.img-card');
+      cards.forEach(card => {
+        const pages = card.dataset.pages || '';
+        if (filter === 'all' || pages.includes(filter)) {
+          card.style.display = '';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // ── Lightbox ──
+    function openLightbox(src, name) {
+      document.getElementById('lb-img').src = src;
+      document.getElementById('lb-name').textContent = name;
+      document.getElementById('lightbox').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    function closeLightboxOnBg(e) {
+      if (e.target === document.getElementById('lightbox')) closeLightbox();
+    }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // ── Animate progress bars on scroll ──
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.animationPlayState = 'running';
+        }
+      });
+    });
+    document.querySelectorAll('.img-card').forEach(card => observer.observe(card));
+  </script>
+
+</body>
+</html>

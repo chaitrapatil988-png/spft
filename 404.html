@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — Page Not Found | Anchorpoint Systems</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body { margin: 0; background: #050508; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: 'Inter', sans-serif; color: #fff; overflow: hidden; }
+
+    /* Ambient glows */
+    .glow-1 { position: fixed; top: -120px; left: -120px; width: 500px; height: 500px; background: radial-gradient(circle, rgba(247,37,133,0.12) 0%, transparent 70%); pointer-events: none; }
+    .glow-2 { position: fixed; bottom: -100px; right: -100px; width: 420px; height: 420px; background: radial-gradient(circle, rgba(16,185,129,0.1) 0%, transparent 70%); pointer-events: none; }
+
+    .err-wrap { text-align: center; padding: 2rem; position: relative; z-index: 1; }
+
+    .err-code {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(8rem, 20vw, 14rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -6px;
+      background: linear-gradient(135deg, #f72585 0%, #7b2ff7 50%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0;
+      position: relative;
+    }
+
+    .err-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);} }
+
+    .err-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 700;
+      color: #fff;
+      margin: 1rem 0 0.8rem;
+    }
+
+    .err-sub {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.45);
+      max-width: 440px;
+      line-height: 1.75;
+      margin: 0 auto 2.5rem;
+    }
+
+    .err-sub strong { color: rgba(255,255,255,0.7); }
+
+    .err-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 3rem; }
+
+    .err-btn-main {
+      padding: 0.85rem 2rem; font-size: 0.95rem; font-weight: 700; border-radius: 12px;
+      background: linear-gradient(135deg, #f72585, #7b2ff7); color: #fff; border: none;
+      cursor: pointer; transition: all 0.28s; box-shadow: 0 8px 24px rgba(247,37,133,0.3);
+      text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem;
+    }
+    .err-btn-main:hover { transform: translateY(-3px); box-shadow: 0 16px 36px rgba(247,37,133,0.45); filter: brightness(1.1); }
+
+    .err-btn-ghost {
+      padding: 0.85rem 2rem; font-size: 0.95rem; font-weight: 600; border-radius: 12px;
+      background: rgba(255,255,255,0.04); color: rgba(255,255,255,0.8);
+      border: 1px solid rgba(255,255,255,0.12); cursor: pointer; transition: all 0.28s;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem;
+      backdrop-filter: blur(10px);
+    }
+    .err-btn-ghost:hover { border-color: #10b981; color: #10b981; background: rgba(16,185,129,0.08); transform: translateY(-2px); }
+
+    /* Divider line */
+    .err-divider { display: flex; align-items: center; gap: 1rem; max-width: 320px; margin: 0 auto 2rem; color: rgba(255,255,255,0.2); font-size: 0.8rem; }
+    .err-divider::before, .err-divider::after { content:''; flex:1; height:1px; background: rgba(255,255,255,0.08); }
+
+    /* Quick links */
+    .err-links { display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; }
+    .err-links a { font-size: 0.85rem; color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.2s; }
+    .err-links a:hover { color: #10b981; }
+
+    /* Pixel grid decoration */
+    .pixel-grid {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image: linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+  </style>
+</head>
+<body>
+  <div class="glow-1"></div>
+  <div class="glow-2"></div>
+  <div class="pixel-grid"></div>
+
+  <div class="err-wrap">
+    <div class="err-icon">🔌</div>
+    <div class="err-code">404</div>
+    <h1 class="err-title">This page doesn't exist</h1>
+    <p class="err-sub">
+      The page you're looking for has been moved, deleted, or never existed.<br>
+      <strong>Social login</strong> is not available yet — check back soon.
+    </p>
+
+    <div class="err-btns">
+      <a href="javascript:history.back()" class="err-btn-main">
+        ← Previous Page
+      </a>
+      <a href="index.html" class="err-btn-ghost">
+        🏠 Back to Home
+      </a>
+    </div>
+
+    <div class="err-divider">Quick links</div>
+    <div class="err-links">
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="contact.html">Contact</a>
+      <a href="careers.html">Careers</a>
+    </div>
+  </div>
+</body>
+</html>

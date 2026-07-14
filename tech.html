@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anchorpoint | Solutions</title>
+  <meta name="description" content="Explore Anchorpoint's enterprise IT solutions — cloud infrastructure, cybersecurity, custom software, and AI-powered data platforms built for scale.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    .download-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .download-card:hover {
+      background: rgba(255,255,255,0.07);
+      border-color: var(--emerald);
+      transform: translateX(6px);
+    }
+    .download-icon {
+      width: 60px; height: 60px; border-radius: 12px;
+      background: rgba(0,255,128,0.1);
+      border: 1px solid rgba(0,255,128,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem; flex-shrink: 0;
+    }
+    .download-icon.violet {
+      background: rgba(128,0,255,0.1);
+      border: 1px solid rgba(128,0,255,0.2);
+    }
+    .download-meta { font-size: 0.8rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.3rem; }
+    .download-title { font-size: 1.1rem; font-weight: bold; color: #fff; margin-bottom: 0.3rem; }
+    .download-desc { font-size: 0.9rem; color: var(--text-dim); }
+    .download-arrow { margin-left: auto; color: var(--emerald); font-size: 1.5rem; flex-shrink: 0; }
+
+    .tech-badge {
+      display: inline-block; padding: 0.4rem 1rem; background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1); border-radius: 8px;
+      font-size: 0.85rem; color: #ccc; transition: all 0.2s;
+    }
+    .tech-badge:hover { background: rgba(0,255,128,0.1); border-color: var(--emerald); color: var(--emerald); }
+    .solution-stat { text-align: center; padding: 1.5rem 2rem; border-radius: 16px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); }
+    .solution-stat .num { font-size: 3.5rem; font-weight: 900; color: #00ff88; font-family: 'Space Grotesk', sans-serif; line-height: 1; }
+    .solution-stat .label { color: rgba(255,255,255,0.6); font-size: 0.95rem; margin-top: 0.6rem; text-transform: uppercase; letter-spacing: 1px; }
+  </style>
+</head>
+<body>
+  <div id="bg-canvas"></div>
+  <header class="nav">
+    <a href="index.html" class="logo-link"><div role="img" aria-label="Stackly Logo" class="brand-logo-img" style="height:42px !important;width:210px !important;display:block !important;"></div></a>
+    <nav class="links" id="site-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="tech.html" class="active">Solutions</a>
+        <a href="careers.html">Careers</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <div id="auth-chip" style="display:flex;gap:.8rem;">
+        <button class="btn" onclick="window.location='login.html'">Log in</button>
+        <button class="btn primary" onclick="window.location='signup.html'">Get started</button>
+      </div>
+    </div>
+    <button class="mobile-menu-btn" aria-label="Toggle Menu"></button>
+    </header>
+
+  <div class="page">
+
+    <!-- Hero Banner Full Width -->
+    <section class="reveal-up" style="position: relative; width: 100%; height: 430px; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; border-bottom: 1px solid rgba(255,255,255,0.08); box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+      <!-- Background Image with Overlay -->
+      <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: url('assets/hero_bright_team.webp') center/cover no-repeat; z-index: 1;"></div>
+      <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(180deg, rgba(8,11,18,0.4) 0%, rgba(8,11,18,0.9) 100%); z-index: 2;"></div>
+      
+      <!-- Content Overlaid -->
+      <div style="position: relative; z-index: 3; max-width: 800px; padding: 2rem 1.5rem;">
+        <span class="pro-badge emerald" style="margin-bottom: 1.2rem; display: inline-block;">Enterprise Solutions</span>
+        <h1 style="font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 800; font-family: 'Space Grotesk', sans-serif; letter-spacing: -2px; margin-bottom: 1rem; color: #fff; text-shadow: 0 2px 12px rgba(0,0,0,0.6); line-height: 1.1;">Intelligent Solutions for Every Layer of Your Business</h1>
+        <p style="font-size: clamp(1rem, 2vw, 1.25rem); color: rgba(255,255,255,0.95); font-weight: 500; font-family: 'Inter', sans-serif; text-shadow: 0 2px 10px rgba(0,0,0,0.6); line-height: 1.5;">From cloud-native infrastructure to applied AI, we solve the hard technical problems that hold enterprises back.</p>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="pro-section" style="padding-top: 1rem; padding-bottom: 3rem;">
+      <div style="display:flex;justify-content:center;gap:3rem;flex-wrap:wrap;opacity:1;">
+        <div class="solution-stat"><div class="num">100+</div><div class="label">Enterprise Projects</div></div>
+        <div class="solution-stat"><div class="num">99.9%</div><div class="label">Uptime Achieved</div></div>
+        <div class="solution-stat"><div class="num">14</div><div class="label">Global Regions</div></div>
+        <div class="solution-stat"><div class="num">$40M+</div><div class="label">Client Cost Savings</div></div>
+      </div>
+    </section>
+
+
+    <!-- Solutions Grid -->
+    <section class="pro-section" style="padding-top: 2rem;">
+      <div style="text-align:center; margin-bottom: 3.5rem;">
+        <span class="pro-badge emerald" style="margin-bottom: 1rem; display: inline-block;">What We Build</span>
+        <h2 style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; font-family: 'Space Grotesk', sans-serif; color: #fff; letter-spacing: -1px; margin-bottom: 1rem;">End-to-End Enterprise Solutions</h2>
+        <p style="color: var(--text-dim); font-size: 1.05rem; max-width: 560px; margin: 0 auto; line-height: 1.7;">Six battle-tested capabilities. One unified partner for your most critical technology challenges.</p>
+      </div>
+
+      <div class="pro-grid pro-grid-3">
+
+        <!-- Card 1 — Cloud -->
+        <div class="sol-card" style="display: flex; flex-direction: column; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; overflow: hidden; transition: all 0.3s ease;"
+          onmouseover="this.style.borderColor='#00ff88';this.style.transform='translateY(-4px)';this.style.boxShadow='0 20px 60px rgba(0,255,136,0.1)';"
+          onmouseout="this.style.borderColor='rgba(255,255,255,0.08)';this.style.transform='translateY(0)';this.style.boxShadow='none';">
+          <img src="assets/sol_cloud.webp" onerror="this.src='assets/global_infra.webp'" alt="Cloud Platform" style="width: 100%; aspect-ratio: 3/2; object-fit: cover; display: block;">
+          <div style="padding: 2.2rem; flex: 1; display: flex; flex-direction: column;">
+            <span style="display: inline-block; background: rgba(0,255,136,0.12); color: #00ff88; border: 1px solid rgba(0,255,136,0.25); border-radius: 50px; font-size: 0.72rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 0.3rem 0.9rem; margin-bottom: 1rem; width: fit-content;">Cloud Platform</span>
+            <h3 style="font-size: 1.6rem; font-weight: 800; color: #fff; font-family: 'Space Grotesk', sans-serif; margin-bottom: 0.8rem; line-height: 1.2;">Cloud Infrastructure Solution</h3>
+            <p style="color: var(--text-dim); font-size: 0.95rem; line-height: 1.7; margin-bottom: 1.5rem; flex: 1;">Our Cloud Platform Solution migrates, re-architects, and optimizes enterprise workloads across AWS, GCP, and Azure — cutting infrastructure costs by an average of 35% while boosting availability to 99.99%.</p>
+            <ul style="list-style: none; padding: 0; margin: 0 0 1.8rem; display: flex; flex-direction: column; gap: 0.6rem;">
+              <li style="color: rgba(255,255,255,0.7); font-size: 0.9rem; display: flex; align-items: center; gap: 0.8rem;"><span style="color: #00ff88;">✓</span> Multi-cloud &amp; hybrid cloud architecture</li>
+              <li style="color: rgba(255,255,255,0.7); font-size: 0.9rem; display: flex; align-items: center; gap: 0.8rem;"><span style="color: #00ff88;">✓</span> Zero-downtime live migration</li>
+              <li style="color: rgba(255,255,255,0.7); font-size: 0.9rem; display: flex; align-items: center; gap: 0.8rem;"><span style="color: #00ff88;">✓</span> FinOps cost optimization engine</li>
+              <li style="color: rgba(255,255,255,0.7); font-size: 0.9rem; display: flex; align-items: center; gap: 0.8rem;"><span style="color: #00ff88;">✓</span> 24/7 SRE and on-call management</li>
+            </ul>
+            <div style="display: flex; gap: 2rem; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1.5rem;">
+              <div><div style="font-size: 1.8rem; font-weight: 900; color: #00ff88; font-family: 'Space Grotesk', sans-serif;">35%</div><div style="font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px;">Average Cost Reduction</div></div>
+              <div><div style="font-size: 1.8rem; font-weight: 900; color: #00ff88; font-family: 'Space Grotesk', sans-serif;">10x</div><div style="font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px;">Faster Deployments</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 — Cyber -->
+        <div class="sol-card" style="display: flex; flex-direction: column; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; overflow: hidden; transition: all 0.3s ease;"
+          onmouseover="this.style.borderColor='#7b2ff7';this.style.transform='translateY(-4px)';this.style.boxShadow='0 20px 60px rgba(123,47,247,0.15)';"
+          onmouseout="this.style.borderColor='rgba(255,255,255,0.08)';this.style.transform='translateY(0)';this.style.boxShadow='none';">
+          <img src="assets/sol_cyber.webp" onerror="this.src='assets/cyber_soc.webp'" alt="Cybersecurity" style="width: 100%; aspect-ratio: 3/2; object-fit: cover; display: block;">
+          <div style="padding: 2.2rem; flex: 1; display: flex; flex-direction: column;">
+            <span style="display: inline-block; background: rgba(123,47,247,0.12); color: #a855f7; border: 1px solid rgba(123,47,247,0.25); border-radius: 50px; font-size: 0.72rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 0.3rem 0.9rem; margin-bottom: 1rem; width: fit-content;">Security Platform</span>
+            <h3 style="font-size: 1.6rem; font-weight: 800; color: #fff; font-family: 'Space Grotesk', sans-serif; margin-bottom: 0.8rem; line-height: 1.2;">Cybersecurity Solution</h3>
+            <p style="color: var(--text-dim); font-size: 0.95rem; line-height: 1.7; margin-bottom: 1.5rem; flex: 1;">Our end-to-end cybersecurity solution wraps your business in a zero-trust perimeter with real-time threat monitoring, automated incident response, and full compliance reporting for ISO 27001 and SOC 2.</p>
+            <ul style="list-style: none; padding: 0; margin: 0 0 1.8rem; display: flex; flex-direction: column; gap: 0.6rem;">
+              <li style="color: rgba(255,255,255,0.7); font-size: 0.9rem; display: flex; align-items: center; gap: 0.8rem;"><span style="color: #a855f7;">✓</span> 24/7 SOC threat intelligence</li>
+              <li style="color: rgba(255,255,255,0.7); font-size: 0.9rem; display: flex; align-items: center; gap: 0.8rem;"><span style="color: #a855f7;">✓</span> Automated penetration testing</li>
+              <li style="color: rgba(255,255,255,0.7); font-size: 0.9rem; display: flex; align-items: center; gap: 0.8rem;"><span style="color: #a855f7;">✓</span> Identity-aware proxy &amp; MFA</li>
+              <li style="color: rgba(255,255,255,0.7); font-size: 0.9rem; display: flex; align-items: center; gap: 0.8rem;"><span style="color: #a855f7;">✓</span> GDPR, ISO 27001, SOC 2 support</li>
+            </ul>
+            <div style="display: flex; gap: 2rem; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1.5rem;">
+              <div><div style="font-size: 1.8rem; font-weight: 900; color: #a855f7; font-family: 'Space Grotesk', sans-serif;">&lt;5min</div><div style="font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px;">Mean Threat Detection</div></div>
+              <div><div style="font-size: 1.8rem; font-weight: 900; color: #a855f7; font-family: 'Space Grotesk', sans-serif;">0</div><div style="font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px;">Client Breaches</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 — AI -->
+        <div class="sol-card" style="display: flex; flex-direction: column; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; overflow: hidden; transition: all 0.3s ease;"
+          onmouseover="this.style.borderColor='#f59e0b';this.style.transform='translateY(-4px)';this.style.boxShadow='0 20px 60px rgba(245,158,11,0.12)';"
+          onmouseout="this.style.borderColor='rgba(255,255,255,0.08)';this.style.transform='translateY(0)';this.style.boxShadow='none';">
+          <img src="assets/sol_ai.webp" onerror="this.src='assets/project_ai.webp'" alt="AI Platform" style="width: 100%; aspect-ratio: 3/2; object-fit: cover; display: block;">
+          <div style="padding: 2.2rem; flex: 1; display: flex; flex-direction: column;">
+            <span style="display: inline-block; background: rgba(245,158,11,0.12); color: #f59e0b; border: 1px solid rgba(245,158,11,0.25); border-radius: 50px; font-size: 0.72rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 0.3rem 0.9rem; margin-bottom: 1rem; width: fit-content;">AI &amp; Data</span>
+            <h3 style="font-size: 1.6rem; font-weight: 800; color: #fff; font-family: 'Space Grotesk', sans-serif; margin-bottom: 0.8rem; line-height: 1.2;">Applied AI &amp; Data Intelligence</h3>
+            <p style="color: var(--text-dim); font-size: 0.95rem; line-height: 1.7; margin-bottom: 1.5rem; flex: 1;">We build end-to-end data lakehouses, real-time streaming pipelines, and bespoke machine learning models that turn raw data into competitive advantage — with business intelligence dashboards your C-suite will actually use.</p>
+            <ul style="list-style: none; padding: 0; margin: 0 0 1.8rem; display: flex; flex-direction: column; gap: 0.6rem;">
+              <li style="color: rgba(255,255,255,0.7); font-size: 0.9rem; display: flex; align-items: center; gap: 0.8rem;"><span style="color: #f59e0b;">✓</span> Real-time Kafka / Flink streaming</li>
+              <li style="color: rgba(255,255,255,0.7); font-size: 0.9rem; display: flex; align-items: center; gap: 0.8rem;"><span style="color: #f59e0b;">✓</span> Predictive ML model lifecycle</li>
+              <li style="color: rgba(255,255,255,0.7); font-size: 0.9rem; display: flex; align-items: center; gap: 0.8rem;"><span style="color: #f59e0b;">✓</span> Snowflake / Databricks lakehouse</li>
+              <li style="color: rgba(255,255,255,0.7); font-size: 0.9rem; display: flex; align-items: center; gap: 0.8rem;"><span style="color: #f59e0b;">✓</span> Executive-ready BI dashboards</li>
+            </ul>
+            <div style="display: flex; gap: 2rem; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1.5rem;">
+              <div><div style="font-size: 1.8rem; font-weight: 900; color: #f59e0b; font-family: 'Space Grotesk', sans-serif;">99%</div><div style="font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px;">Prediction Accuracy</div></div>
+              <div><div style="font-size: 1.8rem; font-weight: 900; color: #f59e0b; font-family: 'Space Grotesk', sans-serif;">$2M+</div><div style="font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px;">Client Savings via AI</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 — Software -->
+        <div class="sol-card" style="display: flex; flex-direction: column; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; overflow: hidden; transition: all 0.3s ease;"
+          onmouseover="this.style.borderColor='#38bdf8';this.style.transform='translateY(-4px)';this.style.boxShadow='0 20px 60px rgba(56,189,248,0.1)';"
+          onmouseout="this.style.borderColor='rgba(255,255,255,0.08)';this.style.transform='translateY(0)';this.style.boxShadow='none';">
+          <img src="assets/sol_software.webp" onerror="this.src='assets/project_ecommerce.webp'" alt="Custom Software" style="width: 100%; aspect-ratio: 3/2; object-fit: cover; display: block;">
+          <div style="padding: 2.2rem; flex: 1; display: flex; flex-direction: column;">
+            <span style="display: inline-block; background: rgba(56,189,248,0.12); color: #38bdf8; border: 1px solid rgba(56,189,248,0.25); border-radius: 50px; font-size: 0.72rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 0.3rem 0.9rem; margin-bottom: 1rem; width: fit-content;">Software Engineering</span>
+            <h3 style="font-size: 1.6rem; font-weight: 800; color: #fff; font-family: 'Space Grotesk', sans-serif; margin-bottom: 0.8rem; line-height: 1.2;">Custom Software Solution</h3>
+            <p style="color: var(--text-dim); font-size: 0.95rem; line-height: 1.7; margin-bottom: 1.5rem; flex: 1;">From headless e-commerce platforms to mission-critical internal tooling, we build custom applications that are secure by design, built to scale, and delivered on time.</p>
+            <ul style="list-style: none; padding: 0; margin: 0 0 1.8rem; display: flex; flex-direction: column; gap: 0.6rem;">
+              <li style="color: rgba(255,255,255,0.7); font-size: 0.9rem; display: flex; align-items: center; gap: 0.8rem;"><span style="color: #38bdf8;">✓</span> Agile 2-week sprint delivery</li>
+              <li style="color: rgba(255,255,255,0.7); font-size: 0.9rem; display: flex; align-items: center; gap: 0.8rem;"><span style="color: #38bdf8;">✓</span> Full test coverage — unit, integration, E2E</li>
+              <li style="color: rgba(255,255,255,0.7); font-size: 0.9rem; display: flex; align-items: center; gap: 0.8rem;"><span style="color: #38bdf8;">✓</span> SOC-review of all code before deployment</li>
+              <li style="color: rgba(255,255,255,0.7); font-size: 0.9rem; display: flex; align-items: center; gap: 0.8rem;"><span style="color: #38bdf8;">✓</span> Post-launch SRE &amp; maintenance contracts</li>
+            </ul>
+            <div style="display: flex; gap: 2rem; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1.5rem;">
+              <div><div style="font-size: 1.8rem; font-weight: 900; color: #38bdf8; font-family: 'Space Grotesk', sans-serif;">50k+</div><div style="font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px;">TPS Achieved</div></div>
+              <div><div style="font-size: 1.8rem; font-weight: 900; color: #38bdf8; font-family: 'Space Grotesk', sans-serif;">18%</div><div style="font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px;">Conversion Uplift</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5 — Enterprise Architecture -->
+        <div class="sol-card" style="display: flex; flex-direction: column; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; overflow: hidden; transition: all 0.3s ease;"
+          onmouseover="this.style.borderColor='#FFA726';this.style.transform='translateY(-4px)';this.style.boxShadow='0 20px 60px rgba(255,167,38,0.12)';"
+          onmouseout="this.style.borderColor='rgba(255,255,255,0.08)';this.style.transform='translateY(0)';this.style.boxShadow='none';">
+          <img src="assets/global_infra.webp" onerror="this.src='assets/hero_bg.webp'" alt="Enterprise Architecture" style="width: 100%; aspect-ratio: 3/2; object-fit: cover; display: block;">
+          <div style="padding: 2.2rem; flex: 1; display: flex; flex-direction: column;">
+            <span style="display: inline-block; background: rgba(255,167,38,0.12); color: #FFA726; border: 1px solid rgba(255,167,38,0.25); border-radius: 50px; font-size: 0.72rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 0.3rem 0.9rem; margin-bottom: 1rem; width: fit-content;">Architecture</span>
+            <h3 style="font-size: 1.6rem; font-weight: 800; color: #fff; font-family: 'Space Grotesk', sans-serif; margin-bottom: 0.8rem; line-height: 1.2;">Enterprise Architecture</h3>
+            <p style="color: var(--text-dim); font-size: 0.95rem; line-height: 1.7; margin-bottom: 1.5rem; flex: 1;">System integration and architectural blueprints to unify disparate corporate legacy systems seamlessly and robustly.</p>
+            <ul style="list-style: none; padding: 0; margin: 0 0 1.8rem; display: flex; flex-direction: column; gap: 0.6rem;">
+              <li style="color: rgba(255,255,255,0.7); font-size: 0.9rem; display: flex; align-items: center; gap: 0.8rem;"><span style="color: #FFA726;">✓</span> System Integration &amp; API Design</li>
+              <li style="color: rgba(255,255,255,0.7); font-size: 0.9rem; display: flex; align-items: center; gap: 0.8rem;"><span style="color: #FFA726;">✓</span> Legacy Modernization Roadmaps</li>
+              <li style="color: rgba(255,255,255,0.7); font-size: 0.9rem; display: flex; align-items: center; gap: 0.8rem;"><span style="color: #FFA726;">✓</span> Comprehensive Tech Audits</li>
+              <li style="color: rgba(255,255,255,0.7); font-size: 0.9rem; display: flex; align-items: center; gap: 0.8rem;"><span style="color: #FFA726;">✓</span> Cloud-Native Transformation</li>
+            </ul>
+            <div style="display: flex; gap: 2rem; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1.5rem;">
+              <div><div style="font-size: 1.8rem; font-weight: 900; color: #FFA726; font-family: 'Space Grotesk', sans-serif;">100%</div><div style="font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px;">Systems Unified</div></div>
+              <div><div style="font-size: 1.8rem; font-weight: 900; color: #FFA726; font-family: 'Space Grotesk', sans-serif;">Zero</div><div style="font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px;">Downtime Migrations</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 6 — Managed IT Services -->
+        <div class="sol-card" style="display: flex; flex-direction: column; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; overflow: hidden; transition: all 0.3s ease;"
+          onmouseover="this.style.borderColor='#f72585';this.style.transform='translateY(-4px)';this.style.boxShadow='0 20px 60px rgba(247,37,133,0.15)';"
+          onmouseout="this.style.borderColor='rgba(255,255,255,0.08)';this.style.transform='translateY(0)';this.style.boxShadow='none';">
+          <img src="assets/sre_operations.webp" onerror="this.src='assets/cyber_soc.webp'" alt="Managed IT Services" style="width: 100%; aspect-ratio: 3/2; object-fit: cover; display: block;">
+          <div style="padding: 2.2rem; flex: 1; display: flex; flex-direction: column;">
+            <span style="display: inline-block; background: rgba(247,37,133,0.12); color: #f72585; border: 1px solid rgba(247,37,133,0.25); border-radius: 50px; font-size: 0.72rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 0.3rem 0.9rem; margin-bottom: 1rem; width: fit-content;">Operations</span>
+            <h3 style="font-size: 1.6rem; font-weight: 800; color: #fff; font-family: 'Space Grotesk', sans-serif; margin-bottom: 0.8rem; line-height: 1.2;">Managed IT Services</h3>
+            <p style="color: var(--text-dim); font-size: 0.95rem; line-height: 1.7; margin-bottom: 1.5rem; flex: 1;">24/7 technical support, infrastructure maintenance, and dedicated SRE teams ensuring absolute reliability for modern enterprises.</p>
+            <ul style="list-style: none; padding: 0; margin: 0 0 1.8rem; display: flex; flex-direction: column; gap: 0.6rem;">
+              <li style="color: rgba(255,255,255,0.7); font-size: 0.9rem; display: flex; align-items: center; gap: 0.8rem;"><span style="color: #f72585;">✓</span> 24/7 Support Desk Operations</li>
+              <li style="color: rgba(255,255,255,0.7); font-size: 0.9rem; display: flex; align-items: center; gap: 0.8rem;"><span style="color: #f72585;">✓</span> SRE Retainers &amp; Monitoring</li>
+              <li style="color: rgba(255,255,255,0.7); font-size: 0.9rem; display: flex; align-items: center; gap: 0.8rem;"><span style="color: #f72585;">✓</span> Automated Incident Response</li>
+              <li style="color: rgba(255,255,255,0.7); font-size: 0.9rem; display: flex; align-items: center; gap: 0.8rem;"><span style="color: #f72585;">✓</span> Periodic Performance Tuning</li>
+            </ul>
+            <div style="display: flex; gap: 2rem; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1.5rem;">
+              <div><div style="font-size: 1.8rem; font-weight: 900; color: #f72585; font-family: 'Space Grotesk', sans-serif;">99.99%</div><div style="font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px;">SLA Guarantee</div></div>
+              <div><div style="font-size: 1.8rem; font-weight: 900; color: #f72585; font-family: 'Space Grotesk', sans-serif;">&lt;15m</div><div style="font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px;">Response Time</div></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+
+    <!-- Technology Stack -->
+    <section class="pro-section">
+      <div class="pro-header">
+        <h2>Technology Stack</h2>
+        <p>Modern, battle-tested tools chosen for performance and security.</p>
+      </div>
+      <div class="pro-grid pro-grid-3">
+        <div class="pro-card">
+          <h3 style="color:var(--emerald);margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid rgba(255,255,255,0.07);">Frontend & Mobile</h3>
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+            <span class="tech-badge">React</span><span class="tech-badge">Next.js</span><span class="tech-badge">Vue.js</span>
+            <span class="tech-badge">TypeScript</span><span class="tech-badge">React Native</span><span class="tech-badge">Swift</span>
+            <span class="tech-badge">WebGL</span><span class="tech-badge">TailwindCSS</span>
+          </div>
+        </div>
+        <div class="pro-card">
+          <h3 style="color:var(--emerald);margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid rgba(255,255,255,0.07);">Backend & APIs</h3>
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+            <span class="tech-badge">Node.js</span><span class="tech-badge">Python</span><span class="tech-badge">Go</span>
+            <span class="tech-badge">Java / Spring</span><span class="tech-badge">GraphQL</span><span class="tech-badge">gRPC</span>
+            <span class="tech-badge">FastAPI</span><span class="tech-badge">NestJS</span>
+          </div>
+        </div>
+        <div class="pro-card">
+          <h3 style="color:var(--emerald);margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid rgba(255,255,255,0.07);">Cloud & DevOps</h3>
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+            <span class="tech-badge">AWS</span><span class="tech-badge">GCP</span><span class="tech-badge">Azure</span>
+            <span class="tech-badge">Kubernetes</span><span class="tech-badge">Docker</span><span class="tech-badge">Terraform</span>
+            <span class="tech-badge">GitHub Actions</span><span class="tech-badge">Datadog</span>
+          </div>
+        </div>
+        <div class="pro-card">
+          <h3 style="color:var(--emerald);margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid rgba(255,255,255,0.07);">Data & AI</h3>
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+            <span class="tech-badge">PostgreSQL</span><span class="tech-badge">MongoDB</span><span class="tech-badge">Redis</span>
+            <span class="tech-badge">Kafka</span><span class="tech-badge">Snowflake</span><span class="tech-badge">Elasticsearch</span>
+            <span class="tech-badge">PyTorch</span><span class="tech-badge">dbt</span>
+          </div>
+        </div>
+        <div class="pro-card">
+          <h3 style="color:var(--emerald);margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid rgba(255,255,255,0.07);">Security</h3>
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+            <span class="tech-badge">HashiCorp Vault</span><span class="tech-badge">Okta</span><span class="tech-badge">CrowdStrike</span>
+            <span class="tech-badge">Cloudflare</span><span class="tech-badge">Wiz</span><span class="tech-badge">SIEM</span>
+            <span class="tech-badge">Snyk</span><span class="tech-badge">Burp Suite</span>
+          </div>
+        </div>
+        <div class="pro-card">
+          <h3 style="color:var(--emerald);margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid rgba(255,255,255,0.07);">Collaboration</h3>
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+            <span class="tech-badge">Jira</span><span class="tech-badge">Confluence</span><span class="tech-badge">Notion</span>
+            <span class="tech-badge">Figma</span><span class="tech-badge">Linear</span><span class="tech-badge">Slack</span>
+            <span class="tech-badge">GitHub</span><span class="tech-badge">Loom</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Downloads / Resources -->
+    <section class="pro-section dark">
+      <div class="pro-container">
+        <div class="pro-header">
+          <h2>Download Resources</h2>
+          <p>Free technical whitepapers, guides, and templates for enterprise IT teams.</p>
+        </div>
+        <div class="pro-grid" style="gap:1.5rem;">
+
+          <a class="download-card" href="contact.html">
+            <div class="download-icon">📄</div>
+            <div>
+              <div class="download-meta">Whitepaper &bull; PDF &bull; 24 Pages</div>
+              <div class="download-title">The Enterprise Cloud Migration Playbook</div>
+              <div class="download-desc">A step-by-step framework for migrating legacy monoliths to multi-cloud Kubernetes clusters with zero downtime.</div>
+            </div>
+            <div class="download-arrow">↓</div>
+          </a>
+
+          <a class="download-card" href="contact.html">
+            <div class="download-icon violet">🔒</div>
+            <div>
+              <div class="download-meta">Whitepaper &bull; PDF &bull; 18 Pages</div>
+              <div class="download-title">Zero-Trust Security Architecture Guide</div>
+              <div class="download-desc">How to implement identity-aware proxy, device trust, and micro-segmentation to eliminate your attack surface.</div>
+            </div>
+            <div class="download-arrow">↓</div>
+          </a>
+
+          <a class="download-card" href="contact.html">
+            <div class="download-icon">🤖</div>
+            <div>
+              <div class="download-meta">Report &bull; PDF &bull; 32 Pages</div>
+              <div class="download-title">AI Readiness Assessment for Enterprise</div>
+              <div class="download-desc">Is your data stack ready for production ML? This framework walks you through the 12 prerequisites for applied AI success.</div>
+            </div>
+            <div class="download-arrow">↓</div>
+          </a>
+
+          <a class="download-card" href="contact.html">
+            <div class="download-icon violet">☁️</div>
+            <div>
+              <div class="download-meta">Template &bull; Terraform &bull; Open Source</div>
+              <div class="download-title">AWS Multi-Region Infrastructure Template</div>
+              <div class="download-desc">Production-ready Terraform modules for a fully HA, multi-region AWS architecture with auto-scaling and failover built in.</div>
+            </div>
+            <div class="download-arrow">↓</div>
+          </a>
+
+          <a class="download-card" href="contact.html">
+            <div class="download-icon">📊</div>
+            <div>
+              <div class="download-meta">Case Study &bull; PDF &bull; 8 Pages</div>
+              <div class="download-title">Case Study: $2M Saved with Predictive AI Logistics</div>
+              <div class="download-desc">How we deployed an ML pipeline that eliminated inventory shortages for a global logistics client, saving $2M in the first year.</div>
+            </div>
+            <div class="download-arrow">↓</div>
+          </a>
+
+          <a class="download-card" href="contact.html">
+            <div class="download-icon violet">🗂️</div>
+            <div>
+              <div class="download-meta">Checklist &bull; PDF &bull; 4 Pages</div>
+              <div class="download-title">SOC 2 Type II Readiness Checklist</div>
+              <div class="download-desc">The exact 60-point checklist we use with clients to prepare for SOC 2 Type II certification audits in under 90 days.</div>
+            </div>
+            <div class="download-arrow">↓</div>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Social proof -->
+    <section class="pro-section">
+      <div class="pro-header">
+        <h2>Trusted By Industry Leaders</h2>
+        <p>Companies that depend on Anchorpoint for mission-critical operations.</p>
+      </div>
+      <div class="pro-grid pro-grid-2">
+        <div class="pro-card flush">
+          <img src="assets/services_projects.webp" alt="Client project" class="pro-card-img">
+          <div class="pro-card-content">
+            <span class="pro-badge emerald">Case Study</span>
+            <h3 style="font-size:1.5rem;margin-bottom:0.7rem;">FinTech SaaS Platform — 18-Month Engagement</h3>
+            <p style="color:var(--text-dim);line-height:1.7;">We delivered an enterprise billing and subscription management SaaS for a leading FinTech, processing £3B in annual transactions with 99.99% uptime across 6 currency zones.</p>
+            <a href="404.html" class="btn primary" style="display:inline-block;margin-top:1.5rem;text-decoration:none;">Request full case study →</a>
+          </div>
+        </div>
+        <div class="pro-card flush">
+          <img src="assets/about_team.webp" alt="Team working" class="pro-card-img">
+          <div class="pro-card-content">
+            <span class="pro-badge violet">Case Study</span>
+            <h3 style="font-size:1.5rem;margin-bottom:0.7rem;">Healthcare Compliance Platform — 9-Month Build</h3>
+            <p style="color:var(--text-dim);line-height:1.7;">Built a GDPR and HIPAA-compliant patient data management system from scratch, achieving ISO 27001 certification on time for a major NHS supplier ahead of a critical regulatory deadline.</p>
+            <a href="404.html" class="btn primary" style="display:inline-block;margin-top:1.5rem;text-decoration:none;">Request full case study →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <div class="pro-section">
+      <div class="pro-banner">
+        <h2>Ready to see a solution in action?</h2>
+        <p>Book a free 45-minute solution architecture call with one of our senior engineers — no sales pitch, just honest technical advice.</p>
+        <button class="btn primary" onclick="window.location='contact.html'" style="font-size:1.1rem;padding:1rem 2.5rem;">Book a Free Architecture Call</button>
+      </div>
+    </div>
+    <!-- Footer Placeholder -->
+    <div id="footer-placeholder"></div>
+    <script src="footer.js"></script>
+
+  </div>
+
+  <script src="main.js"></script>
+  <script src="mobile-menu.js"></script>
+</body>
+</html>

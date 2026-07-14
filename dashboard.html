@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard - Anchorpoint Systems</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #080810; color: #fff; font-family: 'Inter', sans-serif; min-height: 100vh; display: flex; }
+
+    /* ── Sidebar ── */
+    .sidebar {
+      width: 260px;
+      background: rgba(12, 13, 22, 0.92);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-right: 1px solid rgba(255,255,255,0.07);
+      padding: 2rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      z-index: 100;
+      box-shadow: 4px 0 30px rgba(0,0,0,0.4);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .sidebar-logo { margin-bottom: 2.2rem; display: flex; align-items: center; justify-content: flex-start; }
+    .sidebar-section {
+      font-size: 0.68rem; font-weight: 700;
+      color: rgba(255,255,255,0.35); text-transform: uppercase;
+      letter-spacing: 2px; margin: 1.6rem 0 0.6rem; padding-left: 0.6rem;
+    }
+    .sidebar-link {
+      display: flex; align-items: center; gap: 0.85rem;
+      padding: 0.75rem 1rem; border-radius: 12px;
+      color: rgba(255,255,255,0.55); font-size: 0.9rem; font-weight: 500;
+      cursor: pointer; transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1); text-decoration: none;
+      border: 1px solid transparent;
+    }
+    .sidebar-link:hover { color: #fff; background: rgba(255,255,255,0.05); transform: translateX(2px); }
+    .sidebar-link.active {
+      color: #fff;
+      background: linear-gradient(90deg, rgba(247,37,133,0.14), rgba(123,47,247,0.14));
+      border: 1px solid rgba(247,37,133,0.3);
+      box-shadow: inset 3px 0 0 var(--emerald, #f72585), 0 4px 20px rgba(247,37,133,0.12);
+      font-weight: 600;
+    }
+    .sidebar-link svg { width: 18px; height: 18px; flex-shrink: 0; opacity: 0.7; transition: opacity 0.2s, color 0.2s; }
+    .sidebar-link:hover svg, .sidebar-link.active svg { opacity: 1; color: var(--emerald, #f72585); }
+    .sidebar-bottom { margin-top: auto; padding-top: 1rem; }
+    .sidebar-user {
+      display: flex; align-items: center; gap: 0.8rem;
+      padding: 0.9rem 1rem; border-radius: 14px;
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07);
+      backdrop-filter: blur(10px); transition: border-color 0.2s;
+    }
+    .sidebar-user:hover { border-color: rgba(255,255,255,0.15); }
+    .sidebar-avatar {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--emerald, #f72585), var(--violet, #7b2ff7));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 0.88rem; box-shadow: 0 0 16px rgba(247,37,133,0.25);
+    }
+    .sidebar-user-info span { font-size: 0.85rem; font-weight: 700; display: block; color: #fff; }
+    .sidebar-user-info small { font-size: 0.72rem; color: rgba(255,255,255,0.45); display: flex; align-items: center; gap: 0.3rem; }
+    .sidebar-user-info small::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 8px #22c55e; display: inline-block; }
+
+    /* ── Main Content ── */
+    .main { margin-left: 260px; flex: 1; padding: 2.2rem 3rem; }
+    .top-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 1.5rem; padding-bottom: 0.9rem;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .top-bar h1 {
+      font-family: 'Space Grotesk', sans-serif; font-size: 1.75rem; font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #fff 60%, rgba(255,255,255,0.6));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .top-bar-right { display: flex; align-items: center; gap: 0.9rem; }
+    .search-box {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px; padding: 0.65rem 1.1rem; display: flex; align-items: center; gap: 0.6rem;
+      transition: all 0.25s;
+    }
+    .search-box:focus-within {
+      border-color: rgba(247,37,133,0.4);
+      box-shadow: 0 0 20px rgba(247,37,133,0.15);
+      background: rgba(255,255,255,0.05);
+    }
+    .search-box input {
+      background: none; border: none; outline: none; color: #fff; font-size: 0.88rem; width: 210px;
+    }
+    .search-box input::placeholder { color: rgba(255,255,255,0.35); }
+    .icon-btn {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: all 0.25s; color: rgba(255,255,255,0.6);
+      position: relative;
+    }
+    .icon-btn:hover { border-color: rgba(247,37,133,0.4); color: #fff; background: rgba(247,37,133,0.08); }
+
+    /* ── Stat Cards ── */
+    .stat-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4rem; margin-bottom: 2rem; }
+    .stat-card {
+      background: rgba(15, 17, 26, 0.7);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 18px; padding: 1.6rem; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative; overflow: hidden;
+    }
+    .stat-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--emerald, #f72585), var(--violet, #7b2ff7));
+      opacity: 0.6; transition: opacity 0.3s;
+    }
+    .stat-card:hover {
+      border-color: rgba(247,37,133,0.3);
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.5), 0 0 24px rgba(247,37,133,0.08);
+    }
+    .stat-card:hover::before { opacity: 1; }
+    .stat-card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.2rem; }
+    .stat-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center; font-size: 1.3rem;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .stat-icon.pink { background: rgba(247,37,133,0.1); color: var(--emerald, #f72585); }
+    .stat-icon.violet { background: rgba(123,47,247,0.1); color: var(--violet, #7b2ff7); }
+    .stat-icon.sky { background: rgba(56,189,248,0.1); color: #38bdf8; }
+    .stat-icon.green { background: rgba(34,197,94,0.1); color: #22c55e; }
+    .stat-badge {
+      font-size: 0.72rem; font-weight: 700; padding: 0.3rem 0.65rem; border-radius: 50px;
+    }
+    .stat-badge.up { background: rgba(34,197,94,0.12); color: #22c55e; border: 1px solid rgba(34,197,94,0.2); }
+    .stat-badge.down { background: rgba(239,68,68,0.12); color: #ef4444; border: 1px solid rgba(239,68,68,0.2); }
+    .stat-value {
+      font-family: 'Space Grotesk', sans-serif; font-size: 2.1rem; font-weight: 800;
+      margin-bottom: 0.2rem; letter-spacing: -0.5px;
+    }
+    .stat-label { font-size: 0.82rem; color: rgba(255,255,255,0.45); font-weight: 500; }
+
+    /* ── Grid Layout & Cards ── */
+    .dash-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; margin-bottom: 2rem; }
+    #page-settings .dash-grid { grid-template-columns: 1fr 1fr; }
+    .dash-card {
+      background: rgba(15, 17, 26, 0.7);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 18px; padding: 1.8rem; overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    .dash-card-header {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;
+    }
+    .dash-card-header h3 {
+      font-family: 'Space Grotesk', sans-serif; font-size: 1.15rem; font-weight: 700; letter-spacing: -0.3px;
+    }
+    .dash-card-header .tab-group {
+      display: flex; gap: 0.3rem; background: rgba(255,255,255,0.03); padding: 0.25rem; border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .tab-btn {
+      padding: 0.35rem 0.85rem; border-radius: 8px; border: none;
+      background: transparent; color: rgba(255,255,255,0.45); font-size: 0.78rem;
+      font-weight: 600; cursor: pointer; transition: all 0.2s;
+    }
+    .tab-btn.active { background: rgba(255,255,255,0.12); color: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+    .tab-btn:hover { color: #fff; }
+
+    /* ── Chart Image ── */
+    .chart-img { width: 100%; border-radius: 14px; object-fit: cover; border: 1px solid rgba(255,255,255,0.05); }
+
+    /* ── Activity Feed ── */
+    .activity-item {
+      display: flex; align-items: flex-start; gap: 1rem;
+      padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .activity-item:last-child { border-bottom: none; }
+    .activity-dot {
+      width: 10px; height: 10px; border-radius: 50%; margin-top: 0.4rem; flex-shrink: 0;
+    }
+    .activity-dot.pink { background: var(--emerald); }
+    .activity-dot.violet { background: var(--violet); }
+    .activity-dot.sky { background: #38bdf8; }
+    .activity-dot.green { background: #22c55e; }
+    .activity-text { font-size: 0.88rem; color: rgba(255,255,255,0.7); line-height: 1.5; }
+    .activity-text strong { color: #fff; }
+    .activity-time { font-size: 0.72rem; color: rgba(255,255,255,0.3); margin-top: 0.3rem; }
+
+    /* ── Bottom Grid ── */
+    .dash-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 2rem; }
+
+    /* ── Project List ── */
+    .project-row {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .project-row:last-child { border-bottom: none; }
+    .project-thumb {
+      width: 48px; height: 48px; border-radius: 10px; object-fit: cover;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .project-info { flex: 1; }
+    .project-info h4 { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.2rem; }
+    .project-info span { font-size: 0.78rem; color: rgba(255,255,255,0.4); }
+    .project-status {
+      padding: 0.35rem 0.85rem; border-radius: 50px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.5px;
+    }
+    .project-status.live { background: rgba(34,197,94,0.12); color: #22c55e; border: 1px solid rgba(34,197,94,0.25); }
+    .project-status.progress { background: rgba(245,158,11,0.12); color: #f59e0b; border: 1px solid rgba(245,158,11,0.25); }
+    .project-status.review { background: rgba(56,189,248,0.12); color: #38bdf8; border: 1px solid rgba(56,189,248,0.25); }
+
+    /* ── Progress Bars ── */
+    .progress-item { margin-bottom: 1.3rem; }
+    .progress-item:last-child { margin-bottom: 0; }
+    .progress-label { display: flex; justify-content: space-between; margin-bottom: 0.55rem; }
+    .progress-label span { font-size: 0.85rem; color: rgba(255,255,255,0.7); font-weight: 500; }
+    .progress-label strong { font-size: 0.85rem; font-family: 'Space Grotesk', sans-serif; }
+    .progress-bar {
+      width: 100%; height: 8px; background: rgba(255,255,255,0.06); border-radius: 10px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.04);
+    }
+    .progress-fill {
+      height: 100%; border-radius: 10px; transition: width 1s ease;
+      box-shadow: 0 0 12px rgba(247,37,133,0.3);
+    }
+    .progress-fill.pink { background: linear-gradient(90deg, var(--emerald, #f72585), #ff6b9d); }
+    .progress-fill.violet { background: linear-gradient(90deg, var(--violet, #7b2ff7), #a78bfa); }
+    .progress-fill.sky { background: linear-gradient(90deg, #38bdf8, #7dd3fc); }
+    .progress-fill.green { background: linear-gradient(90deg, #22c55e, #86efac); }
+
+    /* ── Map Image ── */
+    .map-img { width: 100%; border-radius: 12px; margin-top: 1rem; }
+
+    /* ── Toast ── */
+    #toast-container { position:fixed; bottom:2rem; right:2rem; z-index:9999; display:flex; flex-direction:column; gap:0.6rem; }
+    .toast {
+      background: rgba(20,20,30,0.97); border:1px solid rgba(255,255,255,0.1);
+      border-radius:12px; padding:0.9rem 1.4rem; display:flex; align-items:center; gap:0.8rem;
+      font-size:0.88rem; color:#fff; min-width:260px; max-width:360px;
+      box-shadow:0 12px 40px rgba(0,0,0,0.5);
+      animation: slideUp 0.3s ease;
+    }
+    .toast.success { border-left:3px solid #22c55e; }
+    .toast.info    { border-left:3px solid #38bdf8; }
+    .toast.warning { border-left:3px solid #f59e0b; }
+    @keyframes slideUp { from{opacity:0;transform:translateY(12px);} to{opacity:1;transform:translateY(0);} }
+    .toast-icon { font-size:1.1rem; flex-shrink:0; }
+
+    /* ── Modal ── */
+    .modal-overlay {
+      position:fixed; inset:0; z-index:5000;
+      background:rgba(8,8,16,0.85); backdrop-filter:blur(12px);
+      display:flex; align-items:center; justify-content:center; padding:2rem;
+      opacity:0; pointer-events:none; transition:opacity 0.25s;
+    }
+    .modal-overlay.open { opacity:1; pointer-events:all; }
+    .modal-box {
+      background:rgba(18,18,28,0.99); border:1px solid rgba(255,255,255,0.1);
+      border-radius:20px; padding:2.5rem; width:100%; max-width:460px;
+      transform:scale(0.93); transition:transform 0.25s;
+    }
+    .modal-overlay.open .modal-box { transform:scale(1); }
+    .modal-box h2 { font-family:'Space Grotesk',sans-serif; font-size:1.3rem; font-weight:800; margin-bottom:1.5rem; }
+    .modal-field { margin-bottom:1.2rem; }
+    .modal-field label { display:block; font-size:0.82rem; font-weight:600; color:rgba(255,255,255,0.6); margin-bottom:0.45rem; }
+    .modal-field input, .modal-field select, .modal-field textarea {
+      width:100%; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.1);
+      color:#fff; padding:0.8rem 1rem; border-radius:10px; font-size:0.9rem;
+      font-family:'Inter',sans-serif; box-sizing:border-box; outline:none;
+      transition:border-color 0.2s;
+    }
+    .modal-field input:focus, .modal-field select:focus, .modal-field textarea:focus { border-color:rgba(247,37,133,0.5); }
+    .modal-field textarea { min-height:80px; resize:vertical; }
+    .modal-actions { display:flex; gap:0.8rem; justify-content:flex-end; margin-top:1.8rem; }
+    .btn-modal-cancel {
+      padding:0.75rem 1.4rem; border-radius:10px; background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.1); color:rgba(255,255,255,0.6);
+      font-size:0.88rem; font-weight:600; cursor:pointer; transition:all 0.2s;
+    }
+    .btn-modal-cancel:hover { border-color:rgba(255,255,255,0.2); color:#fff; }
+    .btn-modal-submit {
+      padding:0.75rem 1.6rem; border-radius:10px;
+      background:linear-gradient(135deg,var(--emerald),var(--violet));
+      border:none; color:#fff; font-size:0.88rem; font-weight:700; cursor:pointer;
+      transition:filter 0.2s;
+    }
+    .btn-modal-submit:hover { filter:brightness(1.1); }
+
+    /* ── Toggle Switch ── */
+    .toggle-sw {
+      width:44px; height:24px; border-radius:12px; position:relative;
+      cursor:pointer; transition:background 0.3s; flex-shrink:0;
+    }
+    .toggle-sw.on  { background:var(--emerald); }
+    .toggle-sw.off { background:rgba(255,255,255,0.15); }
+    .toggle-knob {
+      position:absolute; top:2px; width:20px; height:20px; border-radius:50%;
+      background:#fff; transition:left 0.25s, background 0.25s;
+    }
+    .toggle-sw.on  .toggle-knob { left:22px; }
+    .toggle-sw.off .toggle-knob { left:2px; background:rgba(255,255,255,0.5); }
+
+    /* ── Logout modal extras ── */
+    .logout-avatar {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--emerald), var(--violet));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.4rem;
+      margin: 0 auto 1rem; box-shadow: 0 0 24px rgba(247,37,133,0.3);
+    }
+    .logout-warning {
+      display: flex; align-items: center; gap: 0.6rem;
+      background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.2);
+      border-radius: 10px; padding: 0.8rem 1rem;
+      font-size: 0.82rem; color: rgba(255,255,255,0.6);
+      margin: 1.2rem 0 1.8rem;
+    }
+    .logout-warning svg { color: #ef4444; flex-shrink: 0; }
+    .btn-logout-confirm {
+      flex: 1; padding: 0.85rem; border-radius: 10px;
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      border: none; color: #fff; font-size: 0.9rem; font-weight: 700;
+      cursor: pointer; transition: filter 0.2s;
+      display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+    }
+    .btn-logout-confirm:hover { filter: brightness(1.12); }
+    .btn-logout-stay {
+      flex: 1; padding: 0.85rem; border-radius: 10px;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);
+      color: rgba(255,255,255,0.7); font-size: 0.9rem; font-weight: 600;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .btn-logout-stay:hover { border-color: rgba(255,255,255,0.25); color: #fff; }
+    /* sidebar user logout btn */
+    .sidebar-logout-btn {
+      width: 30px; height: 30px; border-radius: 8px; flex-shrink: 0;
+      background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.2);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: all 0.2s; color: #ef4444;
+      margin-left: auto;
+    }
+    .sidebar-logout-btn:hover { background: rgba(239,68,68,0.22); border-color: #ef4444; }
+
+    /* Top bar logout button */
+    .topbar-logout-btn {
+      display: flex; align-items: center; gap: 0.5rem;
+      padding: 0.6rem 1.1rem; border-radius: 10px;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: #ff6b6b; font-size: 0.85rem; font-weight: 700;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .topbar-logout-btn:hover {
+      background: rgba(239, 68, 68, 0.25);
+      border-color: #ef4444;
+      color: #fff;
+      box-shadow: 0 0 16px rgba(239, 68, 68, 0.25);
+    }
+
+    /* ── Responsive & Mobile CSS ── */
+    .mobile-nav { display: none; }
+    .sidebar-backdrop { display: none; }
+
+    @media (max-width: 1024px) {
+      body { flex-direction: column; }
+
+      .mobile-nav {
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 0.8rem 1.2rem; background: rgba(14,14,20,0.98);
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+        position: fixed; top: 0; left: 0; right: 0; z-index: 1050;
+        backdrop-filter: blur(12px);
+      }
+      .mobile-toggle {
+        background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+        color: #fff; padding: 0.5rem; border-radius: 8px; cursor: pointer;
+        display: flex; align-items: center; justify-content: center;
+      }
+
+      .sidebar-backdrop {
+        position: fixed; inset: 0; z-index: 1090; background: rgba(0,0,0,0.75);
+        backdrop-filter: blur(4px); opacity: 0; pointer-events: none; transition: opacity 0.3s;
+      }
+      .sidebar-backdrop.show { display: block; opacity: 1; pointer-events: all; }
+
+      .sidebar {
+        transform: translateX(-100%); transition: transform 0.3s ease;
+        z-index: 1100; top: 0; bottom: 0; width: 280px;
+        box-shadow: 10px 0 30px rgba(0,0,0,0.8);
+      }
+      .sidebar.open { transform: translateX(0); }
+
+      .main { margin-left: 0; padding: 5.5rem 1.2rem 2rem; width: 100%; }
+
+      .top-bar { flex-direction: column; align-items: flex-start; gap: 1.2rem; margin-bottom: 1.8rem; }
+      .top-bar-right { width: 100%; flex-wrap: wrap; gap: 0.8rem; }
+      .search-box { flex: 1; min-width: 160px; }
+      .search-box input { width: 100%; }
+
+      .stat-cards { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+      .dash-grid { grid-template-columns: 1fr; gap: 1rem; }
+      .dash-grid-3 { grid-template-columns: 1fr; gap: 1rem; }
+      #page-projects > div { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+      #page-team > div { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+      #page-settings .dash-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .main { padding: 4.8rem 0.8rem 2rem; }
+      .stat-cards { grid-template-columns: 1fr; }
+      #page-projects > div { grid-template-columns: 1fr; }
+      #page-team > div { grid-template-columns: 1fr; }
+      
+      .dash-card { padding: 1.2rem; border-radius: 12px; }
+      .dash-card-header { flex-direction: column; align-items: flex-start; gap: 0.8rem; }
+      .dash-card-header .tab-group { width: 100%; overflow-x: auto; padding-bottom: 0.3rem; flex-wrap: nowrap; }
+      .dash-card-header .tab-btn { flex-shrink: 0; }
+      
+      /* Table responsive wrapper */
+      .table-responsive { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .table-responsive table { min-width: 560px; }
+
+      /* Modals on small screens */
+      .modal-overlay { padding: 0.8rem; }
+      .modal-box { padding: 1.5rem; width: 100%; max-height: 88vh; overflow-y: auto; border-radius: 16px; }
+      
+      /* Toasts on mobile */
+      #toast-container { bottom: 1rem; left: 1rem; right: 1rem; }
+      .toast { min-width: 0; max-width: 100%; }
+
+      .topbar-logout-btn { padding: 0.5rem 0.8rem; font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ MOBILE TOP BAR ═══ -->
+  <header class="mobile-nav">
+    <button class="mobile-toggle" onclick="toggleMobileSidebar()" aria-label="Toggle Menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <a href="index.html" class="logo-link"><div role="img" aria-label="Stackly Logo" class="brand-logo-img" style="height:32px !important;width:160px !important;display:block !important;"></div></a>
+  </header>
+  <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="toggleMobileSidebar(false)"></div>
+
+  <!-- ═══ SIDEBAR ═══ -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <a href="index.html" class="logo-link"><div role="img" aria-label="Stackly Logo" class="brand-logo-img" style="height:60px !important;width:240px !important;display:block !important;"></div></a>
+    </div>
+
+    <div class="sidebar-section">Main</div>
+    <a class="sidebar-link active" href="#" onclick="switchPage('dashboard', event)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Dashboard
+    </a>
+    <a class="sidebar-link" href="#" onclick="switchPage('analytics', event)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      Analytics
+    </a>
+    <a class="sidebar-link" href="#" onclick="switchPage('reports', event)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+      Reports
+    </a>
+
+    <div class="sidebar-section">Projects</div>
+    <a class="sidebar-link" href="#" onclick="switchPage('projects', event)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+      All Projects
+    </a>
+    <a class="sidebar-link" href="#" onclick="switchPage('timeline', event)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      Timeline
+    </a>
+    <a class="sidebar-link" href="#" onclick="switchPage('team', event)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Team
+    </a>
+
+    <div class="sidebar-section">System</div>
+    <a class="sidebar-link" href="#" onclick="switchPage('settings', event)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      Settings
+    </a>
+    <a class="sidebar-link" href="images.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+      Image Assets
+    </a>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar">AP</div>
+        <div class="sidebar-user-info">
+          <span id="sidebar-user-name">Admin User</span>
+          <small id="sidebar-user-role">Administrator</small>
+          <small id="sidebar-user-email" style="font-size:0.68rem;color:rgba(255,255,255,0.3);display:block;margin-top:0.1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px;"></small>
+        </div>
+        <div class="sidebar-logout-btn" onclick="openModal('modal-logout')" title="Log out">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ═══ MAIN CONTENT ═══ -->
+  <div class="main">
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+      <div>
+        <h1 id="page-title">Dashboard</h1>
+        <p id="page-subtitle" style="color: rgba(255,255,255,0.4); font-size: 0.88rem; margin-top: 0.3rem;">Welcome back — here's your enterprise overview.</p>
+      </div>
+      <div class="top-bar-right">
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" placeholder="Search projects...">
+        </div>
+        <div class="icon-btn" title="Notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        </div>
+        <button class="topbar-logout-btn" onclick="openModal('modal-logout')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Log out
+        </button>
+      </div>
+    </div>
+
+    <!-- ══════════════════ PAGE: DASHBOARD ══════════════════ -->
+    <div class="dash-page active" id="page-dashboard">
+      <div class="stat-cards">
+        <div class="stat-card">
+          <div class="stat-card-top">
+            <div class="stat-icon pink">📊</div>
+            <span class="stat-badge up">↑ 12%</span>
+          </div>
+          <div class="stat-value">$2.4M</div>
+          <div class="stat-label">Total Revenue</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-top">
+            <div class="stat-icon violet">🚀</div>
+            <span class="stat-badge up">↑ 8%</span>
+          </div>
+          <div class="stat-value">142</div>
+          <div class="stat-label">Active Projects</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-top">
+            <div class="stat-icon sky">👥</div>
+            <span class="stat-badge up">↑ 24%</span>
+          </div>
+          <div class="stat-value">3,847</div>
+          <div class="stat-label">Enterprise Clients</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-top">
+            <div class="stat-icon green">⚡</div>
+            <span class="stat-badge up">99.99%</span>
+          </div>
+          <div class="stat-value">99.99%</div>
+          <div class="stat-label">System Uptime</div>
+        </div>
+      </div>
+      <div class="dash-grid">
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3>Revenue Analytics</h3>
+            <div class="tab-group">
+              <button class="tab-btn">Day</button>
+              <button class="tab-btn active">Week</button>
+              <button class="tab-btn">Month</button>
+              <button class="tab-btn">Year</button>
+            </div>
+          </div>
+          <img src="assets/dashboard_analytics.webp" alt="Analytics Chart" class="chart-img" style="height: 280px;">
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3>Recent Activity</h3>
+            <span id="btn-viewall-activity" style="font-size: 0.78rem; color: rgba(255,255,255,0.4); cursor:pointer; transition:color 0.2s;" onmouseenter="this.style.color='#fff'" onmouseleave="this.style.color='rgba(255,255,255,0.4)'" onclick="switchPage('analytics', {preventDefault:()=>{},currentTarget:document.querySelector('[onclick*=analytics]')}); toast('Opening Analytics — all activity data loaded', 'info','📊')">View all →</span>
+          </div>
+          <div class="activity-item"><div class="activity-dot green"></div><div><div class="activity-text"><strong>E-Commerce</strong> deployment completed successfully</div><div class="activity-time">2 minutes ago</div></div></div>
+          <div class="activity-item"><div class="activity-dot pink"></div><div><div class="activity-text"><strong>AI Pipeline</strong> model retrained — accuracy 99.2%</div><div class="activity-time">18 minutes ago</div></div></div>
+          <div class="activity-item"><div class="activity-dot violet"></div><div><div class="activity-text"><strong>Cloud Infra</strong> auto-scaled to 14 regions</div><div class="activity-time">1 hour ago</div></div></div>
+          <div class="activity-item"><div class="activity-dot sky"></div><div><div class="activity-text"><strong>Security</strong> scan completed — 0 vulnerabilities</div><div class="activity-time">3 hours ago</div></div></div>
+          <div class="activity-item"><div class="activity-dot green"></div><div><div class="activity-text">New <strong>client onboarded</strong> — TechCorp Inc.</div><div class="activity-time">5 hours ago</div></div></div>
+        </div>
+      </div>
+      <div class="dash-grid-3">
+        <div class="dash-card">
+          <div class="dash-card-header"><h3>Active Projects</h3><span style="font-size: 0.78rem; color: var(--emerald); cursor:pointer; font-weight: 600;" onclick="window.location='404.html'">+ New</span></div>
+          <div class="project-row"><img src="assets/project_ecommerce.webp" alt="E-Commerce" class="project-thumb"><div class="project-info"><h4>E-Commerce Platform</h4><span>High-Throughput Arch.</span></div><span class="project-status live">Live</span></div>
+          <div class="project-row"><img src="assets/project_ai.webp" alt="AI Logistics" class="project-thumb"><div class="project-info"><h4>AI Logistics Network</h4><span>Machine Learning</span></div><span class="project-status progress">In Progress</span></div>
+          <div class="project-row"><img src="assets/service_cloud.webp" alt="Cloud Migration" class="project-thumb"><div class="project-info"><h4>Cloud Migration</h4><span>Infrastructure</span></div><span class="project-status review">Review</span></div>
+          <div class="project-row"><img src="assets/service_cyber.webp" alt="Security Audit" class="project-thumb"><div class="project-info"><h4>Security Audit</h4><span>Cybersecurity</span></div><span class="project-status live">Live</span></div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-header"><h3>Sprint Progress</h3><span style="font-size: 0.78rem; color: rgba(255,255,255,0.4);">Sprint 24</span></div>
+          <div class="progress-item"><div class="progress-label"><span>Frontend Development</span><strong style="color: var(--emerald);">92%</strong></div><div class="progress-bar"><div class="progress-fill pink" style="width: 92%;"></div></div></div>
+          <div class="progress-item"><div class="progress-label"><span>Backend API</span><strong style="color: var(--violet);">78%</strong></div><div class="progress-bar"><div class="progress-fill violet" style="width: 78%;"></div></div></div>
+          <div class="progress-item"><div class="progress-label"><span>Database Migration</span><strong style="color: #38bdf8;">65%</strong></div><div class="progress-bar"><div class="progress-fill sky" style="width: 65%;"></div></div></div>
+          <div class="progress-item"><div class="progress-label"><span>QA Testing</span><strong style="color: #22c55e;">88%</strong></div><div class="progress-bar"><div class="progress-fill green" style="width: 88%;"></div></div></div>
+          <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.06); display: flex; justify-content: space-between; align-items: center;">
+            <div><span style="font-size: 0.78rem; color: rgba(255,255,255,0.4);">Completion</span><strong style="display: block; font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; margin-top: 0.2rem;">81%</strong></div>
+            <div><span style="font-size: 0.78rem; color: rgba(255,255,255,0.4);">Deadline</span><strong style="display: block; font-size: 0.9rem; margin-top: 0.2rem;">Jul 28, 2026</strong></div>
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-header"><h3>Global Infrastructure</h3><span style="font-size: 0.78rem; color: rgba(255,255,255,0.4);">14 regions</span></div>
+          <img src="assets/dashboard_map.webp" alt="Global Infrastructure Map" class="map-img">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.2rem;">
+            <div style="background: rgba(255,255,255,0.03); border-radius: 10px; padding: 0.9rem;"><span style="font-size: 0.72rem; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 1px;">Active Nodes</span><strong style="display: block; font-family: 'Space Grotesk', sans-serif; font-size: 1.3rem; margin-top: 0.3rem; color: #22c55e;">2,847</strong></div>
+            <div style="background: rgba(255,255,255,0.03); border-radius: 10px; padding: 0.9rem;"><span style="font-size: 0.72rem; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 1px;">Avg Latency</span><strong style="display: block; font-family: 'Space Grotesk', sans-serif; font-size: 1.3rem; margin-top: 0.3rem; color: #38bdf8;">42ms</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════ PAGE: ANALYTICS ══════════════════ -->
+    <div class="dash-page" id="page-analytics">
+      <div class="stat-cards">
+        <div class="stat-card"><div class="stat-card-top"><div class="stat-icon pink">📈</div><span class="stat-badge up">↑ 18%</span></div><div class="stat-value">28.4K</div><div class="stat-label">Page Views (Today)</div></div>
+        <div class="stat-card"><div class="stat-card-top"><div class="stat-icon violet">🎯</div><span class="stat-badge up">↑ 5.2%</span></div><div class="stat-value">4.8%</div><div class="stat-label">Conversion Rate</div></div>
+        <div class="stat-card"><div class="stat-card-top"><div class="stat-icon sky">⏱️</div><span class="stat-badge down">↓ 12%</span></div><div class="stat-value">2m 34s</div><div class="stat-label">Avg Session Duration</div></div>
+        <div class="stat-card"><div class="stat-card-top"><div class="stat-icon green">💰</div><span class="stat-badge up">↑ 22%</span></div><div class="stat-value">$184K</div><div class="stat-label">Monthly Revenue</div></div>
+      </div>
+      <div class="dash-grid">
+        <div class="dash-card">
+          <div class="dash-card-header"><h3>Traffic Overview</h3><div class="tab-group"><button class="tab-btn">24H</button><button class="tab-btn active">7D</button><button class="tab-btn">30D</button><button class="tab-btn">90D</button></div></div>
+          <img src="assets/dashboard_analytics.webp" alt="Traffic Analytics" class="chart-img" style="height: 300px;">
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-header"><h3>Top Sources</h3></div>
+          <div class="project-row"><div style="width:40px;height:40px;border-radius:10px;background:rgba(34,197,94,0.12);display:flex;align-items:center;justify-content:center;">🔍</div><div class="project-info"><h4>Organic Search</h4><span>42% of traffic</span></div><strong style="color:#22c55e;">12,480</strong></div>
+          <div class="project-row"><div style="width:40px;height:40px;border-radius:10px;background:rgba(56,189,248,0.12);display:flex;align-items:center;justify-content:center;">🔗</div><div class="project-info"><h4>Direct</h4><span>28% of traffic</span></div><strong style="color:#38bdf8;">8,120</strong></div>
+          <div class="project-row"><div style="width:40px;height:40px;border-radius:10px;background:rgba(247,37,133,0.12);display:flex;align-items:center;justify-content:center;">📱</div><div class="project-info"><h4>Social Media</h4><span>18% of traffic</span></div><strong style="color:var(--emerald);">5,240</strong></div>
+          <div class="project-row"><div style="width:40px;height:40px;border-radius:10px;background:rgba(123,47,247,0.12);display:flex;align-items:center;justify-content:center;">📧</div><div class="project-info"><h4>Email Campaigns</h4><span>12% of traffic</span></div><strong style="color:var(--violet);">3,560</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════ PAGE: REPORTS ══════════════════ -->
+    <div class="dash-page" id="page-reports">
+      <div style="display:flex;justify-content:flex-end;margin-bottom:1rem;gap:0.8rem;">
+        <button onclick="window.location='404.html'" style="padding:0.55rem 1.1rem;border-radius:10px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.6);font-size:0.82rem;font-weight:600;cursor:pointer;">⬇ Export CSV</button>
+        <button onclick="window.location='404.html'" style="padding:0.55rem 1.1rem;border-radius:10px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.6);font-size:0.82rem;font-weight:600;cursor:pointer;">⬇ Export PDF</button>
+      </div>
+      <div class="dash-card" style="margin-bottom:1.5rem;">
+        <div class="dash-card-header"><h3>Generated Reports</h3><button onclick="window.location='404.html'" style="padding:0.6rem 1.2rem;border-radius:10px;background:linear-gradient(135deg,var(--emerald),var(--violet));color:#fff;border:none;font-weight:700;cursor:pointer;font-size:0.85rem;">+ Generate Report</button></div>
+        <div class="table-responsive">
+        <table style="width:100%;border-collapse:collapse;">
+          <thead><tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+            <th style="text-align:left;padding:1rem 0.5rem;font-size:0.75rem;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:1px;">Report Name</th>
+            <th style="text-align:left;padding:1rem 0.5rem;font-size:0.75rem;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:1px;">Type</th>
+            <th style="text-align:left;padding:1rem 0.5rem;font-size:0.75rem;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:1px;">Date</th>
+            <th style="text-align:left;padding:1rem 0.5rem;font-size:0.75rem;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:1px;">Status</th>
+          </tr></thead>
+          <tbody>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:1rem 0.5rem;font-weight:600;">Q2 Revenue Summary</td><td style="padding:1rem 0.5rem;color:rgba(255,255,255,0.5);">Financial</td><td style="padding:1rem 0.5rem;color:rgba(255,255,255,0.5);">Jul 10, 2026</td><td style="padding:1rem 0.5rem;"><span class="project-status live">Complete</span></td><td style="padding:1rem 0.5rem;"><button onclick="window.location='404.html'" style="padding:0.3rem 0.8rem;border-radius:8px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.6);font-size:0.75rem;cursor:pointer;">Download</button></td></tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:1rem 0.5rem;font-weight:600;">Infrastructure Audit</td><td style="padding:1rem 0.5rem;color:rgba(255,255,255,0.5);">Security</td><td style="padding:1rem 0.5rem;color:rgba(255,255,255,0.5);">Jul 08, 2026</td><td style="padding:1rem 0.5rem;"><span class="project-status live">Complete</span></td><td style="padding:1rem 0.5rem;"><button onclick="window.location='404.html'" style="padding:0.3rem 0.8rem;border-radius:8px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.6);font-size:0.75rem;cursor:pointer;">Download</button></td></tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:1rem 0.5rem;font-weight:600;">Client Satisfaction Survey</td><td style="padding:1rem 0.5rem;color:rgba(255,255,255,0.5);">Performance</td><td style="padding:1rem 0.5rem;color:rgba(255,255,255,0.5);">Jul 05, 2026</td><td style="padding:1rem 0.5rem;"><span class="project-status progress">Processing</span></td><td style="padding:1rem 0.5rem;"><button onclick="window.location='404.html'" style="padding:0.3rem 0.8rem;border-radius:8px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.4);font-size:0.75rem;cursor:pointer;">Pending</button></td></tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.05);"><td style="padding:1rem 0.5rem;font-weight:600;">Sprint 23 Retrospective</td><td style="padding:1rem 0.5rem;color:rgba(255,255,255,0.5);">Engineering</td><td style="padding:1rem 0.5rem;color:rgba(255,255,255,0.5);">Jul 01, 2026</td><td style="padding:1rem 0.5rem;"><span class="project-status live">Complete</span></td><td style="padding:1rem 0.5rem;"><button onclick="window.location='404.html'" style="padding:0.3rem 0.8rem;border-radius:8px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.6);font-size:0.75rem;cursor:pointer;">Download</button></td></tr>
+            <tr><td style="padding:1rem 0.5rem;font-weight:600;">Cloud Cost Optimization</td><td style="padding:1rem 0.5rem;color:rgba(255,255,255,0.5);">Infrastructure</td><td style="padding:1rem 0.5rem;color:rgba(255,255,255,0.5);">Jun 28, 2026</td><td style="padding:1rem 0.5rem;"><span class="project-status live">Complete</span></td><td style="padding:1rem 0.5rem;"><button onclick="window.location='404.html'" style="padding:0.3rem 0.8rem;border-radius:8px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.6);font-size:0.75rem;cursor:pointer;">Download</button></td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════ PAGE: ALL PROJECTS ══════════════════ -->
+    <div class="dash-page" id="page-projects">
+      <div class="dash-grid-3">
+        <div class="dash-card" style="overflow:hidden;padding:0;"><img src="assets/project_ecommerce.webp" style="width:100%;height:180px;object-fit:cover;display:block;"><div style="padding:1.5rem;"><span class="project-status live" style="margin-bottom:0.8rem;display:inline-block;">Live</span><h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:0.5rem;">E-Commerce Platform</h3><p style="color:rgba(255,255,255,0.5);font-size:0.85rem;line-height:1.5;margin-bottom:1rem;">High-throughput headless architecture handling 50k+ TPS.</p><div style="display:flex;gap:1.5rem;"><div><strong style="color:var(--emerald);font-family:'Space Grotesk',sans-serif;font-size:1.2rem;">50k+</strong><span style="display:block;font-size:0.72rem;color:rgba(255,255,255,0.4);">TPS</span></div><div><strong style="font-family:'Space Grotesk',sans-serif;font-size:1.2rem;">18%</strong><span style="display:block;font-size:0.72rem;color:rgba(255,255,255,0.4);">Conversion Lift</span></div></div></div></div>
+        <div class="dash-card" style="overflow:hidden;padding:0;"><img src="assets/project_ai.webp" style="width:100%;height:180px;object-fit:cover;display:block;"><div style="padding:1.5rem;"><span class="project-status progress" style="margin-bottom:0.8rem;display:inline-block;">In Progress</span><h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:0.5rem;">AI Logistics Network</h3><p style="color:rgba(255,255,255,0.5);font-size:0.85rem;line-height:1.5;margin-bottom:1rem;">ML pipeline for real-time supply chain predictions.</p><div style="display:flex;gap:1.5rem;"><div><strong style="color:var(--violet);font-family:'Space Grotesk',sans-serif;font-size:1.2rem;">$2M+</strong><span style="display:block;font-size:0.72rem;color:rgba(255,255,255,0.4);">Savings</span></div><div><strong style="font-family:'Space Grotesk',sans-serif;font-size:1.2rem;">99%</strong><span style="display:block;font-size:0.72rem;color:rgba(255,255,255,0.4);">Accuracy</span></div></div></div></div>
+        <div class="dash-card" style="overflow:hidden;padding:0;"><img src="assets/service_cloud.webp" style="width:100%;height:180px;object-fit:cover;display:block;"><div style="padding:1.5rem;"><span class="project-status review" style="margin-bottom:0.8rem;display:inline-block;">Review</span><h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:0.5rem;">Cloud Migration</h3><p style="color:rgba(255,255,255,0.5);font-size:0.85rem;line-height:1.5;margin-bottom:1rem;">400+ apps migrated to multi-cloud Kubernetes.</p><div style="display:flex;gap:1.5rem;"><div><strong style="color:#38bdf8;font-family:'Space Grotesk',sans-serif;font-size:1.2rem;">99.99%</strong><span style="display:block;font-size:0.72rem;color:rgba(255,255,255,0.4);">Uptime</span></div><div><strong style="font-family:'Space Grotesk',sans-serif;font-size:1.2rem;">60%</strong><span style="display:block;font-size:0.72rem;color:rgba(255,255,255,0.4);">Cost Cut</span></div></div></div></div>
+        <div class="dash-card" style="overflow:hidden;padding:0;"><img src="assets/service_cyber.webp" style="width:100%;height:180px;object-fit:cover;display:block;"><div style="padding:1.5rem;"><span class="project-status live" style="margin-bottom:0.8rem;display:inline-block;">Live</span><h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:0.5rem;">Security Audit</h3><p style="color:rgba(255,255,255,0.5);font-size:0.85rem;line-height:1.5;margin-bottom:1rem;">Zero-trust cybersecurity with 24/7 SOC monitoring.</p><div style="display:flex;gap:1.5rem;"><div><strong style="color:#22c55e;font-family:'Space Grotesk',sans-serif;font-size:1.2rem;">0</strong><span style="display:block;font-size:0.72rem;color:rgba(255,255,255,0.4);">Breaches</span></div><div><strong style="font-family:'Space Grotesk',sans-serif;font-size:1.2rem;">&lt;5m</strong><span style="display:block;font-size:0.72rem;color:rgba(255,255,255,0.4);">Detection</span></div></div></div></div>
+        <div class="dash-card" style="overflow:hidden;padding:0;"><img src="assets/service_data.webp" style="width:100%;height:180px;object-fit:cover;display:block;"><div style="padding:1.5rem;"><span class="project-status progress" style="margin-bottom:0.8rem;display:inline-block;">In Progress</span><h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:0.5rem;">Data Lake Platform</h3><p style="color:rgba(255,255,255,0.5);font-size:0.85rem;line-height:1.5;margin-bottom:1rem;">Centralized data lake for enterprise analytics.</p><div style="display:flex;gap:1.5rem;"><div><strong style="color:var(--emerald);font-family:'Space Grotesk',sans-serif;font-size:1.2rem;">50TB</strong><span style="display:block;font-size:0.72rem;color:rgba(255,255,255,0.4);">Data</span></div><div><strong style="font-family:'Space Grotesk',sans-serif;font-size:1.2rem;">3x</strong><span style="display:block;font-size:0.72rem;color:rgba(255,255,255,0.4);">Faster Queries</span></div></div></div></div>
+        <div class="dash-card" style="overflow:hidden;padding:0;"><img src="assets/service_software.webp" style="width:100%;height:180px;object-fit:cover;display:block;"><div style="padding:1.5rem;"><span class="project-status review" style="margin-bottom:0.8rem;display:inline-block;">Review</span><h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:0.5rem;">Mobile Banking App</h3><p style="color:rgba(255,255,255,0.5);font-size:0.85rem;line-height:1.5;margin-bottom:1rem;">Cross-platform fintech app with biometric auth.</p><div style="display:flex;gap:1.5rem;"><div><strong style="color:var(--violet);font-family:'Space Grotesk',sans-serif;font-size:1.2rem;">1.2M</strong><span style="display:block;font-size:0.72rem;color:rgba(255,255,255,0.4);">Users</span></div><div><strong style="font-family:'Space Grotesk',sans-serif;font-size:1.2rem;">4.8⭐</strong><span style="display:block;font-size:0.72rem;color:rgba(255,255,255,0.4);">Rating</span></div></div></div></div>
+      </div>
+    </div>
+
+    <!-- ══════════════════ PAGE: TIMELINE ══════════════════ -->
+    <div class="dash-page" id="page-timeline">
+      <div style="display:flex;justify-content:flex-end;margin-bottom:1rem;">
+        <button onclick="window.location='404.html'" style="padding:0.55rem 1.1rem;border-radius:10px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.6);font-size:0.82rem;font-weight:600;cursor:pointer;">⬇ Export Timeline</button>
+      </div>
+      <div class="dash-card">
+        <div class="dash-card-header"><h3>Project Timeline</h3><div class="tab-group" id="timeline-tabs"><button class="tab-btn active" onclick="filterTimeline('all',this)">All</button><button class="tab-btn" onclick="filterTimeline('active',this)">Active</button><button class="tab-btn" onclick="filterTimeline('completed',this)">Completed</button></div></div>
+        <div style="position:relative;padding-left:2.5rem;margin-top:1rem;">
+          <div style="position:absolute;left:0.6rem;top:0;bottom:0;width:2px;background:rgba(255,255,255,0.08);"></div>
+          <div class="tl-item" data-status="active" style="position:relative;padding-bottom:2.5rem;"><div style="position:absolute;left:-2.2rem;top:0.2rem;width:14px;height:14px;border-radius:50%;background:var(--emerald);box-shadow:0 0 12px var(--emerald);"></div><div style="font-size:0.72rem;color:var(--emerald);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:0.5rem;">Jul 13, 2026 — Today</div><div class="dash-card" style="margin:0;"><h4 style="font-size:0.95rem;font-weight:700;margin-bottom:0.4rem;">E-Commerce v3.2 Deployed</h4><p style="color:rgba(255,255,255,0.5);font-size:0.85rem;">Production release with payment gateway optimization. Zero downtime deployment completed.</p></div></div>
+          <div class="tl-item" data-status="active" style="position:relative;padding-bottom:2.5rem;"><div style="position:absolute;left:-2.2rem;top:0.2rem;width:14px;height:14px;border-radius:50%;background:var(--violet);box-shadow:0 0 12px var(--violet);"></div><div style="font-size:0.72rem;color:var(--violet);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:0.5rem;">Jul 10, 2026</div><div class="dash-card" style="margin:0;"><h4 style="font-size:0.95rem;font-weight:700;margin-bottom:0.4rem;">AI Model Pipeline Retrained</h4><p style="color:rgba(255,255,255,0.5);font-size:0.85rem;">Prediction accuracy improved to 99.2% after ingesting 3 months of new supply chain data.</p></div></div>
+          <div class="tl-item" data-status="active" style="position:relative;padding-bottom:2.5rem;"><div style="position:absolute;left:-2.2rem;top:0.2rem;width:14px;height:14px;border-radius:50%;background:#38bdf8;box-shadow:0 0 12px #38bdf8;"></div><div style="font-size:0.72rem;color:#38bdf8;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:0.5rem;">Jul 05, 2026</div><div class="dash-card" style="margin:0;"><h4 style="font-size:0.95rem;font-weight:700;margin-bottom:0.4rem;">Cloud Migration Phase 3</h4><p style="color:rgba(255,255,255,0.5);font-size:0.85rem;">200 additional legacy apps migrated to Kubernetes. Auto-scaling enabled across 14 global regions.</p></div></div>
+          <div class="tl-item" data-status="completed" style="position:relative;padding-bottom:2.5rem;"><div style="position:absolute;left:-2.2rem;top:0.2rem;width:14px;height:14px;border-radius:50%;background:#22c55e;box-shadow:0 0 12px #22c55e;"></div><div style="font-size:0.72rem;color:#22c55e;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:0.5rem;">Jun 28, 2026</div><div class="dash-card" style="margin:0;"><h4 style="font-size:0.95rem;font-weight:700;margin-bottom:0.4rem;">Security Penetration Test Passed</h4><p style="color:rgba(255,255,255,0.5);font-size:0.85rem;">Full external penetration test completed. Zero critical vulnerabilities found across all environments.</p></div></div>
+          <div class="tl-item" data-status="completed" style="position:relative;"><div style="position:absolute;left:-2.2rem;top:0.2rem;width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,0.2);background:#080810;"></div><div style="font-size:0.72rem;color:rgba(255,255,255,0.4);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:0.5rem;">Jun 20, 2026</div><div class="dash-card" style="margin:0;"><h4 style="font-size:0.95rem;font-weight:700;margin-bottom:0.4rem;">Sprint 23 Completed</h4><p style="color:rgba(255,255,255,0.5);font-size:0.85rem;">42 story points delivered. All acceptance criteria met. Team velocity increased by 15%.</p></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════ PAGE: TEAM ══════════════════ -->
+    <div class="dash-page" id="page-team">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;">
+        <p style="color:rgba(255,255,255,0.4);font-size:0.88rem;">3 members across 3 departments</p>
+        <div style="display:flex;gap:0.8rem;">
+          <button onclick="window.location='404.html'" style="padding:0.55rem 1.1rem;border-radius:10px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.6);font-size:0.82rem;font-weight:600;cursor:pointer;">⬇ Export Roster</button>
+          <button onclick="window.location='404.html'" style="padding:0.55rem 1.2rem;border-radius:10px;background:linear-gradient(135deg,var(--emerald),var(--violet));border:none;color:#fff;font-size:0.82rem;font-weight:700;cursor:pointer;">+ Add Member</button>
+        </div>
+      </div>
+      <div class="dash-grid-3">
+
+        <!-- Rahul Sharma -->
+        <div class="dash-card" style="text-align:center;padding:2rem 1.5rem;">
+          <div style="position:relative;width:80px;height:80px;margin:0 auto 1.2rem;">
+            <div style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--emerald),var(--violet));display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.5rem;box-shadow:0 0 24px rgba(247,37,133,0.3);">RS</div>
+            <div style="position:absolute;bottom:2px;right:2px;width:14px;height:14px;border-radius:50%;background:#22c55e;border:2px solid #080810;box-shadow:0 0 8px #22c55e;"></div>
+          </div>
+          <h4 style="font-size:1.05rem;font-weight:700;margin-bottom:0.25rem;">Rahul Sharma</h4>
+          <span style="color:rgba(255,255,255,0.45);font-size:0.82rem;display:block;margin-bottom:0.8rem;">CTO & Lead Architect</span>
+          <div style="display:flex;gap:0.5rem;justify-content:center;margin-bottom:1.2rem;">
+            <span style="padding:0.3rem 0.8rem;border-radius:50px;background:rgba(247,37,133,0.12);color:var(--emerald);font-size:0.72rem;font-weight:700;border:1px solid rgba(247,37,133,0.2);">Engineering</span>
+            <span style="padding:0.3rem 0.8rem;border-radius:50px;background:rgba(34,197,94,0.1);color:#22c55e;font-size:0.72rem;font-weight:700;border:1px solid rgba(34,197,94,0.2);">Active</span>
+          </div>
+          <div style="border-top:1px solid rgba(255,255,255,0.06);padding-top:1rem;display:flex;flex-direction:column;gap:0.4rem;">
+            <span style="font-size:0.78rem;color:rgba(255,255,255,0.35);">rahul.sharma@stackly.com</span>
+            <span style="font-size:0.78rem;color:rgba(255,255,255,0.35);">12 Projects Managed</span>
+          </div>
+        </div>
+
+        <!-- Priya Kumar -->
+        <div class="dash-card" style="text-align:center;padding:2rem 1.5rem;">
+          <div style="position:relative;width:80px;height:80px;margin:0 auto 1.2rem;">
+            <div style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#38bdf8,var(--violet));display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.5rem;box-shadow:0 0 24px rgba(123,47,247,0.3);">PK</div>
+            <div style="position:absolute;bottom:2px;right:2px;width:14px;height:14px;border-radius:50%;background:#22c55e;border:2px solid #080810;box-shadow:0 0 8px #22c55e;"></div>
+          </div>
+          <h4 style="font-size:1.05rem;font-weight:700;margin-bottom:0.25rem;">Priya Kumar</h4>
+          <span style="color:rgba(255,255,255,0.45);font-size:0.82rem;display:block;margin-bottom:0.8rem;">Product Manager</span>
+          <div style="display:flex;gap:0.5rem;justify-content:center;margin-bottom:1.2rem;">
+            <span style="padding:0.3rem 0.8rem;border-radius:50px;background:rgba(123,47,247,0.12);color:var(--violet);font-size:0.72rem;font-weight:700;border:1px solid rgba(123,47,247,0.2);">Product</span>
+            <span style="padding:0.3rem 0.8rem;border-radius:50px;background:rgba(34,197,94,0.1);color:#22c55e;font-size:0.72rem;font-weight:700;border:1px solid rgba(34,197,94,0.2);">Active</span>
+          </div>
+          <div style="border-top:1px solid rgba(255,255,255,0.06);padding-top:1rem;display:flex;flex-direction:column;gap:0.4rem;">
+            <span style="font-size:0.78rem;color:rgba(255,255,255,0.35);">priya.kumar@stackly.com</span>
+            <span style="font-size:0.78rem;color:rgba(255,255,255,0.35);">8 Sprints Delivered</span>
+          </div>
+        </div>
+
+        <!-- Alex Desouza -->
+        <div class="dash-card" style="text-align:center;padding:2rem 1.5rem;">
+          <div style="position:relative;width:80px;height:80px;margin:0 auto 1.2rem;">
+            <div style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#22c55e,#38bdf8);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.5rem;box-shadow:0 0 24px rgba(34,197,94,0.3);">AD</div>
+            <div style="position:absolute;bottom:2px;right:2px;width:14px;height:14px;border-radius:50%;background:#f59e0b;border:2px solid #080810;box-shadow:0 0 8px #f59e0b;"></div>
+          </div>
+          <h4 style="font-size:1.05rem;font-weight:700;margin-bottom:0.25rem;">Alex Desouza</h4>
+          <span style="color:rgba(255,255,255,0.45);font-size:0.82rem;display:block;margin-bottom:0.8rem;">Sr. Backend Developer</span>
+          <div style="display:flex;gap:0.5rem;justify-content:center;margin-bottom:1.2rem;">
+            <span style="padding:0.3rem 0.8rem;border-radius:50px;background:rgba(34,197,94,0.12);color:#22c55e;font-size:0.72rem;font-weight:700;border:1px solid rgba(34,197,94,0.2);">Backend</span>
+            <span style="padding:0.3rem 0.8rem;border-radius:50px;background:rgba(245,158,11,0.1);color:#f59e0b;font-size:0.72rem;font-weight:700;border:1px solid rgba(245,158,11,0.2);">In Sprint</span>
+          </div>
+          <div style="border-top:1px solid rgba(255,255,255,0.06);padding-top:1rem;display:flex;flex-direction:column;gap:0.4rem;">
+            <span style="font-size:0.78rem;color:rgba(255,255,255,0.35);">alex.desouza@stackly.com</span>
+            <span style="font-size:0.78rem;color:rgba(255,255,255,0.35);">34 PRs Merged This Month</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ══════════════════ PAGE: SETTINGS ══════════════════ -->
+    <div class="dash-page" id="page-settings">
+      <div class="dash-grid">
+        <div class="dash-card">
+          <div class="dash-card-header"><h3>Profile Settings</h3></div>
+          <div style="display:flex;flex-direction:column;gap:1.5rem;">
+            <div class="form-group"><label style="display:block;font-size:0.85rem;font-weight:600;color:rgba(255,255,255,0.7);margin-bottom:0.5rem;">Full Name</label><input id="s-name" type="text" value="Admin User" style="width:100%;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);color:#fff;padding:0.9rem 1rem;border-radius:10px;font-size:0.95rem;box-sizing:border-box;outline:none;" onfocus="this.style.borderColor='rgba(247,37,133,0.5)'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'"></div>
+            <div class="form-group"><label style="display:block;font-size:0.85rem;font-weight:600;color:rgba(255,255,255,0.7);margin-bottom:0.5rem;">Email</label><input id="s-email" type="email" value="admin@anchorpoint.io" style="width:100%;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);color:#fff;padding:0.9rem 1rem;border-radius:10px;font-size:0.95rem;box-sizing:border-box;outline:none;" onfocus="this.style.borderColor='rgba(247,37,133,0.5)'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'"></div>
+            <div class="form-group"><label style="display:block;font-size:0.85rem;font-weight:600;color:rgba(255,255,255,0.7);margin-bottom:0.5rem;">Role</label><select id="s-role" style="width:100%;background:rgba(18,18,28,0.99);border:1px solid rgba(255,255,255,0.1);color:#fff;padding:0.9rem 1rem;border-radius:10px;font-size:0.95rem;box-sizing:border-box;outline:none;cursor:pointer;"><option>Administrator</option><option>Developer</option><option>Project Manager</option></select></div>
+            <div class="form-group"><label style="display:block;font-size:0.85rem;font-weight:600;color:rgba(255,255,255,0.7);margin-bottom:0.5rem;">New Password</label><input id="s-pass" type="password" placeholder="Leave blank to keep current" style="width:100%;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);color:#fff;padding:0.9rem 1rem;border-radius:10px;font-size:0.95rem;box-sizing:border-box;outline:none;" onfocus="this.style.borderColor='rgba(247,37,133,0.5)'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'"></div>
+            <div style="display:flex;gap:0.8rem;">
+              <button onclick="saveSettings()" style="padding:0.9rem 1.5rem;border-radius:10px;background:linear-gradient(135deg,var(--emerald),var(--violet));color:#fff;border:none;font-weight:700;cursor:pointer;font-size:0.95rem;">Save Changes</button>
+              <button onclick="toast('Changes discarded','warning','↩️')" style="padding:0.9rem 1.2rem;border-radius:10px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.6);font-size:0.95rem;font-weight:600;cursor:pointer;">Discard</button>
+            </div>
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-header"><h3>Notifications</h3></div>
+          <div style="display:flex;flex-direction:column;gap:1.2rem;">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:1rem 0;border-bottom:1px solid rgba(255,255,255,0.06);"><div><h4 style="font-size:0.95rem;font-weight:600;margin-bottom:0.2rem;">Email Notifications</h4><span style="font-size:0.82rem;color:rgba(255,255,255,0.4);">Receive email alerts for deployments</span></div><div class="toggle-sw on" onclick="toggleSwitch(this,'Email Notifications')"><div class="toggle-knob"></div></div></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:1rem 0;border-bottom:1px solid rgba(255,255,255,0.06);"><div><h4 style="font-size:0.95rem;font-weight:600;margin-bottom:0.2rem;">Slack Integration</h4><span style="font-size:0.82rem;color:rgba(255,255,255,0.4);">Post updates to #engineering</span></div><div class="toggle-sw on" onclick="toggleSwitch(this,'Slack Integration')"><div class="toggle-knob"></div></div></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:1rem 0;border-bottom:1px solid rgba(255,255,255,0.06);"><div><h4 style="font-size:0.95rem;font-weight:600;margin-bottom:0.2rem;">Security Alerts</h4><span style="font-size:0.82rem;color:rgba(255,255,255,0.4);">Critical threat notifications</span></div><div class="toggle-sw on" onclick="toggleSwitch(this,'Security Alerts')"><div class="toggle-knob"></div></div></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:1rem 0;"><div><h4 style="font-size:0.95rem;font-weight:600;margin-bottom:0.2rem;">Marketing Emails</h4><span style="font-size:0.82rem;color:rgba(255,255,255,0.4);">Newsletters and promotions</span></div><div class="toggle-sw off" onclick="toggleSwitch(this,'Marketing Emails')"><div class="toggle-knob"></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ═══ TOAST CONTAINER ═══ -->
+  <div id="toast-container"></div>
+
+  <!-- ═══ MODAL: New Project ═══ -->
+  <div class="modal-overlay" id="modal-new-project" onclick="closeBgModal(event,'modal-new-project')">
+    <div class="modal-box">
+      <h2>➕ New Project</h2>
+      <div class="modal-field"><label>Project Name</label><input type="text" placeholder="e.g. Mobile CRM Platform"></div>
+      <div class="modal-field"><label>Category</label><select><option>Engineering</option><option>AI / ML</option><option>Infrastructure</option><option>Security</option><option>Design</option></select></div>
+      <div class="modal-field"><label>Status</label><select><option>In Progress</option><option>Review</option><option>Live</option></select></div>
+      <div class="modal-field"><label>Description</label><textarea placeholder="Brief project description…"></textarea></div>
+      <div class="modal-actions">
+        <button class="btn-modal-cancel" onclick="closeModal('modal-new-project')">Cancel</button>
+        <button class="btn-modal-submit" onclick="closeModal('modal-new-project');toast('New project created successfully!','success','🚀')">Create Project</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ MODAL: Generate Report ═══ -->
+  <div class="modal-overlay" id="modal-new-report" onclick="closeBgModal(event,'modal-new-report')">
+    <div class="modal-box">
+      <h2>📊 Generate Report</h2>
+      <div class="modal-field"><label>Report Name</label><input type="text" placeholder="e.g. Q3 Performance Summary"></div>
+      <div class="modal-field"><label>Report Type</label><select><option>Financial</option><option>Engineering</option><option>Security</option><option>Performance</option><option>Infrastructure</option></select></div>
+      <div class="modal-field"><label>Date Range</label><select><option>Last 7 days</option><option>Last 30 days</option><option>Last Quarter</option><option>Last Year</option></select></div>
+      <div class="modal-field"><label>Format</label><select><option>PDF</option><option>CSV</option><option>Excel</option></select></div>
+      <div class="modal-actions">
+        <button class="btn-modal-cancel" onclick="closeModal('modal-new-report')">Cancel</button>
+        <button class="btn-modal-submit" onclick="closeModal('modal-new-report');toast('Report queued — generating now…','info','⚙️')">Generate</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ MODAL: Add Team Member ═══ -->
+  <div class="modal-overlay" id="modal-add-member" onclick="closeBgModal(event,'modal-add-member')">
+    <div class="modal-box">
+      <h2>👤 Add Team Member</h2>
+      <div class="modal-field"><label>Full Name</label><input type="text" placeholder="e.g. Jordan Kim"></div>
+      <div class="modal-field"><label>Email</label><input type="email" placeholder="jordan@anchorpoint.io"></div>
+      <div class="modal-field"><label>Role / Title</label><input type="text" placeholder="e.g. Senior DevOps Engineer"></div>
+      <div class="modal-field"><label>Department</label><select><option>Engineering</option><option>Product</option><option>Design</option><option>AI/ML</option><option>DevOps</option><option>Security</option></select></div>
+      <div class="modal-actions">
+        <button class="btn-modal-cancel" onclick="closeModal('modal-add-member')">Cancel</button>
+        <button class="btn-modal-submit" onclick="closeModal('modal-add-member');toast('Invitation sent to new team member!','success','✉️')">Send Invite</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ MODAL: Log Out ═══ -->
+  <div class="modal-overlay" id="modal-logout" onclick="closeBgModal(event,'modal-logout')">
+    <div class="modal-box" style="text-align: center;">
+      <div class="logout-avatar">AP</div>
+      <h2 style="margin-bottom:0.5rem;">Logging Out?</h2>
+      <p style="font-size:0.9rem; color:rgba(255,255,255,0.6);">Are you sure you want to end your active session, Admin User?</p>
+      <div class="logout-warning">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span>Unsaved filter or dashboard settings will be lost.</span>
+      </div>
+      <div style="display:flex; gap:0.8rem;">
+        <button class="btn-logout-stay" onclick="closeModal('modal-logout')">Stay Logged In</button>
+        <button class="btn-logout-confirm" onclick="window.location.href='index.html'">
+          Log Out
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SCRIPTS ═══ -->
+  <script>
+    /* ── Pages config ── */
+    const pages = {
+      'dashboard': { title: 'Dashboard',    subtitle: 'Welcome back — here\'s your enterprise overview.' },
+      'analytics': { title: 'Analytics',    subtitle: 'Track traffic, conversions, and performance metrics.' },
+      'reports':   { title: 'Reports',      subtitle: 'View and generate project and financial reports.' },
+      'projects':  { title: 'All Projects', subtitle: 'Browse and manage all enterprise projects.' },
+      'timeline':  { title: 'Timeline',     subtitle: 'Track project milestones and deployment history.' },
+      'team':      { title: 'Team',         subtitle: 'View and manage your engineering team members.' },
+      'settings':  { title: 'Settings',     subtitle: 'Manage your account, preferences, and notifications.' }
+    };
+
+    /* ── Page switcher ── */
+    function switchPage(pageId, event) {
+      if (event && event.preventDefault) event.preventDefault();
+      
+      // Hide all pages
+      document.querySelectorAll('.dash-page').forEach(p => p.classList.remove('active'));
+      
+      // Show selected page
+      const targetPage = document.getElementById('page-' + pageId);
+      if (targetPage) targetPage.classList.add('active');
+
+      // Sync active state on sidebar links
+      document.querySelectorAll('.sidebar-link').forEach(l => {
+        l.classList.remove('active');
+        const onclickAttr = l.getAttribute('onclick') || '';
+        if (onclickAttr.includes("switchPage('" + pageId + "'")) {
+          l.classList.add('active');
+        }
+      });
+
+      if (pages[pageId]) {
+        document.getElementById('page-title').textContent = pages[pageId].title;
+        document.getElementById('page-subtitle').textContent = pages[pageId].subtitle;
+      }
+      window.scrollTo(0,0);
+    }
+
+    /* ── Tab buttons (chart periods) ── */
+    document.querySelectorAll('.tab-group').forEach(group => {
+      group.querySelectorAll('.tab-btn:not([onclick])').forEach(btn => {
+        btn.addEventListener('click', () => {
+          group.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          toast('Showing ' + btn.textContent.trim() + ' data', 'info', '📈');
+        });
+      });
+    });
+
+    /* ── Toast ── */
+    function toast(msg, type = 'success', icon = '✅') {
+      const c = document.getElementById('toast-container');
+      const t = document.createElement('div');
+      t.className = 'toast ' + type;
+      t.innerHTML = '<span class="toast-icon">' + icon + '</span><span>' + msg + '</span>';
+      c.appendChild(t);
+      setTimeout(() => { t.style.transition='opacity 0.4s'; t.style.opacity='0'; setTimeout(()=>t.remove(),400); }, 3000);
+    }
+
+    /* ── Modals ── */
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function closeBgModal(e, id) { if (e.target === document.getElementById(id)) closeModal(id); }
+    document.addEventListener('keydown', e => { if(e.key==='Escape') document.querySelectorAll('.modal-overlay.open').forEach(m=>m.classList.remove('open')); });
+
+    /* ── Toggle switches ── */
+    function toggleSwitch(el, name) {
+      const isOn = el.classList.contains('on');
+      el.classList.toggle('on', !isOn);
+      el.classList.toggle('off', isOn);
+      toast(name + (isOn ? ' disabled' : ' enabled'), isOn ? 'warning' : 'success', isOn ? '🔕' : '🔔');
+    }
+
+    /* ── Timeline filter ── */
+    function filterTimeline(filter, btn) {
+      document.querySelectorAll('#timeline-tabs .tab-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.tl-item').forEach(item => {
+        const status = item.dataset.status;
+        item.style.display = (filter === 'all' || status === filter) ? '' : 'none';
+      });
+      const counts = { all: 5, active: 3, completed: 2 };
+      toast('Showing ' + counts[filter] + ' ' + filter + ' milestones', 'info', '📅');
+    }
+
+    /* ── Settings save ── */
+    function saveSettings() {
+      const name  = document.getElementById('s-name').value.trim();
+      const email = document.getElementById('s-email').value.trim();
+      if (!name || !email) { toast('Please fill in all required fields', 'warning', '⚠️'); return; }
+      document.querySelector('.sidebar-user-info span').textContent = name;
+      document.querySelector('.sidebar-avatar').textContent = name.split(' ').map(n=>n[0]).join('').toUpperCase().slice(0,2);
+      toast('Profile saved — welcome, ' + name + '!', 'success', '✅');
+    }
+
+    /* ── Search ── */
+    document.querySelector('.search-box input').addEventListener('input', function() {
+      const q = this.value.toLowerCase();
+      if (!q) return;
+      document.querySelectorAll('.project-info h4').forEach(h => {
+        const row = h.closest('.project-row') || h.closest('.dash-card');
+        if (row) row.style.opacity = h.textContent.toLowerCase().includes(q) ? '1' : '0.25';
+      });
+    });
+    document.querySelector('.search-box input').addEventListener('blur', function() {
+      document.querySelectorAll('.project-row, .dash-card').forEach(el => el.style.opacity = '');
+    });
+
+    /* ── Bell notification ── */
+    document.querySelector('.icon-btn').addEventListener('click', function() {
+      toast('3 unread notifications — E-Commerce, AI Pipeline, Security', 'info', '🔔');
+    });
+
+    /* ── Mobile Sidebar Drawer ── */
+    function toggleMobileSidebar(force) {
+      const sidebar = document.querySelector('.sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const isOpen = sidebar.classList.contains('open');
+      const shouldOpen = (force !== undefined) ? force : !isOpen;
+      sidebar.classList.toggle('open', shouldOpen);
+      backdrop.classList.toggle('show', shouldOpen);
+    }
+
+    document.querySelectorAll('.sidebar-link').forEach(link => {
+      link.addEventListener('click', () => toggleMobileSidebar(false));
+    });
+
+    /* ══════════════════════════════════════════
+       ROLE-BASED DASHBOARD PERSONALISATION
+    ══════════════════════════════════════════ */
+    const ROLE_DATA = {
+      admin: {
+        name: 'Admin User',
+        initials: 'AU',
+        roleLabel: 'Administrator',
+        subtitle: 'Welcome back — here\'s your full enterprise overview.',
+        stats: [
+          { icon: '📊', color: 'pink',   badge: '↑ 12%', badgeClass: 'up',   value: '$2.4M',  label: 'Total Revenue' },
+          { icon: '🚀', color: 'violet', badge: '↑ 8%',  badgeClass: 'up',   value: '142',    label: 'Active Projects' },
+          { icon: '👥', color: 'sky',    badge: '↑ 24%', badgeClass: 'up',   value: '3,847',  label: 'Enterprise Clients' },
+          { icon: '⚡', color: 'green',  badge: '99.99%',badgeClass: 'up',   value: '99.99%', label: 'System Uptime' }
+        ],
+        activity: [
+          { dot: 'green',  title: 'E-Commerce',    msg: 'deployment completed successfully', time: '2 minutes ago' },
+          { dot: 'pink',   title: 'AI Pipeline',   msg: 'model retrained — accuracy 99.2%', time: '18 minutes ago' },
+          { dot: 'violet', title: 'Cloud Infra',   msg: 'auto-scaled to 14 regions', time: '1 hour ago' },
+          { dot: 'sky',    title: 'Security',      msg: 'scan completed — 0 vulnerabilities', time: '3 hours ago' },
+          { dot: 'green',  title: 'New client onboarded', msg: '— TechCorp Inc.', time: '5 hours ago' }
+        ],
+        sidebarExtra: true
+      },
+      developer: {
+        name: 'Dev User',
+        initials: 'DU',
+        roleLabel: 'Developer',
+        subtitle: 'Your sprint tasks, code deployments and build status.',
+        stats: [
+          { icon: '🛠️', color: 'pink',   badge: '5 open',  badgeClass: 'up',   value: '23',    label: 'My Open Tasks' },
+          { icon: '🚀', color: 'violet', badge: '↑ 3',     badgeClass: 'up',   value: '8',     label: 'Deployments Today' },
+          { icon: '🐛', color: 'sky',    badge: '↓ 4',     badgeClass: 'up',   value: '12',    label: 'Bugs Assigned' },
+          { icon: '✅', color: 'green',  badge: '92%',     badgeClass: 'up',   value: '92%',   label: 'Sprint Completion' }
+        ],
+        activity: [
+          { dot: 'green',  title: 'PR #412',       msg: 'merged into main successfully', time: '10 minutes ago' },
+          { dot: 'pink',   title: 'Build',         msg: '#88 passed all 142 test cases', time: '35 minutes ago' },
+          { dot: 'violet', title: 'Code Review',   msg: 'requested on auth-module branch', time: '2 hours ago' },
+          { dot: 'sky',    title: 'Bug #204',      msg: 'assigned to you — Critical priority', time: '3 hours ago' },
+          { dot: 'green',  title: 'Deploy',        msg: 'to staging completed — v2.4.1', time: '5 hours ago' }
+        ],
+        sidebarExtra: false
+      },
+      manager: {
+        name: 'PM User',
+        initials: 'PM',
+        roleLabel: 'Project Manager',
+        subtitle: 'Project timelines, team performance and delivery status.',
+        stats: [
+          { icon: '📋', color: 'pink',   badge: '↑ 2',   badgeClass: 'up',   value: '14',    label: 'Active Projects' },
+          { icon: '👥', color: 'violet', badge: '3 depts',badgeClass: 'up',  value: '3',     label: 'Teams Managed' },
+          { icon: '📅', color: 'sky',    badge: 'Jul 28', badgeClass: 'up',  value: '81%',   label: 'Sprint Progress' },
+          { icon: '⚠️', color: 'green',  badge: '2 at risk',badgeClass:'down',value: '2',    label: 'Projects At Risk' }
+        ],
+        activity: [
+          { dot: 'green',  title: 'Sprint 24',     msg: 'planning meeting scheduled for 4 PM', time: '5 minutes ago' },
+          { dot: 'pink',   title: 'Client Review', msg: 'TechCorp demo approved — go live', time: '1 hour ago' },
+          { dot: 'violet', title: 'Resource',      msg: 'request approved — 2 new devs onboarded', time: '2 hours ago' },
+          { dot: 'sky',    title: 'Risk Alert',    msg: 'Cloud Migration deadline at risk', time: '4 hours ago' },
+          { dot: 'green',  title: 'Milestone',     msg: 'Q2 delivery completed on time', time: '6 hours ago' }
+        ],
+        sidebarExtra: false
+      }
+    };
+
+    function applyRole() {
+      const role = localStorage.getItem('dashRole') || 'admin';
+      const email = localStorage.getItem('dashEmail') || '';
+      const data = ROLE_DATA[role] || ROLE_DATA.admin;
+
+      /* Sidebar user info */
+      document.querySelector('.sidebar-avatar').textContent = data.initials;
+      document.getElementById('sidebar-user-name').textContent = data.name;
+      document.getElementById('sidebar-user-role').textContent = data.roleLabel;
+      const emailEl = document.getElementById('sidebar-user-email');
+      if (emailEl) emailEl.textContent = email || (data.name.toLowerCase().replace(' ', '.') + '@stackly.com');
+
+      /* Page subtitle */
+      document.getElementById('page-subtitle').textContent = data.subtitle;
+
+      /* Stat Cards */
+      const cards = document.querySelectorAll('#page-dashboard .stat-card');
+      data.stats.forEach((s, i) => {
+        if (!cards[i]) return;
+        cards[i].querySelector('.stat-icon').textContent = s.icon;
+        cards[i].querySelector('.stat-icon').className = 'stat-icon ' + s.color;
+        const badge = cards[i].querySelector('.stat-badge');
+        badge.textContent = s.badge;
+        badge.className = 'stat-badge ' + s.badgeClass;
+        cards[i].querySelector('.stat-value').textContent = s.value;
+        cards[i].querySelector('.stat-label').textContent = s.label;
+      });
+
+      /* Activity Feed */
+      const feed = document.querySelectorAll('#page-dashboard .activity-item');
+      data.activity.forEach((a, i) => {
+        if (!feed[i]) return;
+        feed[i].querySelector('.activity-dot').className = 'activity-dot ' + a.dot;
+        feed[i].querySelector('.activity-text').innerHTML = '<strong>' + a.title + '</strong> ' + a.msg;
+        feed[i].querySelector('.activity-time').textContent = a.time;
+      });
+
+      /* Settings role dropdown */
+      const roleSelect = document.getElementById('s-role');
+      if (roleSelect) {
+        const labelMap = { admin: 'Administrator', developer: 'Developer', manager: 'Project Manager' };
+        Array.from(roleSelect.options).forEach(opt => {
+          if (opt.text === labelMap[role]) opt.selected = true;
+        });
+      }
+
+      /* Settings name & email */
+      const nameInput = document.getElementById('s-name');
+      const emailInput = document.getElementById('s-email');
+      if (nameInput) nameInput.value = data.name;
+      if (emailInput) emailInput.value = email || (data.name.toLowerCase().replace(' ', '.') + '@stackly.com');
+
+      /* Page title badge in topbar */
+      document.getElementById('page-title').textContent = 'Dashboard';
+
+      /* Role badge next to page title */
+      let badge = document.getElementById('role-badge');
+      if (!badge) {
+        badge = document.createElement('span');
+        badge.id = 'role-badge';
+        badge.style.cssText = 'display:inline-block;margin-left:0.8rem;padding:0.2rem 0.75rem;border-radius:50px;font-size:0.72rem;font-weight:700;background:rgba(247,37,133,0.12);color:var(--emerald);border:1px solid rgba(247,37,133,0.25);vertical-align:middle;font-family:Inter,sans-serif;';
+        document.getElementById('page-title').after(badge);
+      }
+      badge.textContent = data.roleLabel;
+    }
+
+    applyRole();
+  </script>
+
+  <style>
+    .dash-page { display: none; }
+    .dash-page.active { display: block; animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+
+</body>
+</html>
+

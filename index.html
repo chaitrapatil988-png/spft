@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anchorpoint Systems | IT Solutions & Software Company</title>
+  <meta name="description" content="We build secure, scalable software and modern IT services for startups, growing businesses, and enterprises that want reliable digital transformation.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    /* ── Home-page specific overrides ── */
+    .hero-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 10rem 4rem 6rem;
+      max-width: 1300px;
+      margin: 0 auto;
+      gap: 4rem;
+    }
+    .hero-left { flex: 1.1; }
+    .hero-right { flex: 1; }
+
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      font-size: 0.8rem; font-weight: 600; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--emerald);
+      margin-bottom: 1.5rem;
+    }
+    .hero-tag span { width: 24px; height: 2px; background: var(--emerald); display: block; }
+
+    .hero-h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.8rem, 5vw, 4.5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -2px;
+      color: #fff;
+      margin-bottom: 1.5rem;
+    }
+    .hero-h1 em { font-style: normal; color: var(--emerald); }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.75;
+      max-width: 520px;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 3.5rem; }
+    .hero-btns .btn-main {
+      padding: 1rem 2rem; font-size: 1rem; font-weight: 700; border-radius: 10px;
+      background: linear-gradient(135deg, var(--emerald), var(--violet));
+      color: #fff; border: none; cursor: pointer; transition: all 0.25s;
+      letter-spacing: 0.3px;
+    }
+    .hero-btns .btn-main:hover { transform: translateY(-2px); filter: brightness(1.1); }
+    .hero-btns .btn-ghost {
+      padding: 1rem 2rem; font-size: 1rem; font-weight: 600; border-radius: 10px;
+      background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.15);
+      cursor: pointer; transition: all 0.25s; letter-spacing: 0.3px;
+    }
+    .hero-btns .btn-ghost:hover { border-color: var(--emerald); color: var(--emerald); }
+
+    .hero-stats { display: flex; gap: 2.5rem; }
+    .hero-stat {}
+    .hero-stat strong { display: block; font-size: 2rem; font-weight: 800; color: #fff; font-family: 'Space Grotesk', sans-serif; }
+    .hero-stat span { font-size: 0.8rem; color: rgba(255,255,255,0.45); text-transform: uppercase; letter-spacing: 1px; }
+
+    .hero-img-card {
+      position: relative; border-radius: 20px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+    }
+    .hero-img-card img { width: 100%; display: block; height: 460px; object-fit: cover; }
+    .hero-img-pill {
+      position: absolute; bottom: 1.5rem; left: 1.5rem; right: 1.5rem;
+      background: rgba(10,10,15,0.85); backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.1); border-radius: 12px;
+      padding: 1rem 1.4rem;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .pill-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--emerald); animation: pulse 2s infinite; flex-shrink: 0; }
+    @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+    .pill-text { font-size: 0.85rem; color: rgba(255,255,255,0.7); font-weight: 500; }
+
+    /* ── Section wrapper ── */
+    .home-section { padding: 6rem 4rem; max-width: 1300px; margin: 0 auto; }
+    .home-section-dark { background: rgba(255,255,255,0.015); border-top: 1px solid rgba(255,255,255,0.04); border-bottom: 1px solid rgba(255,255,255,0.04); }
+    .home-section-dark .home-section { }
+
+    .sec-label {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 2.5px;
+      text-transform: uppercase; color: var(--emerald); margin-bottom: 1rem;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .sec-label::before { content:''; width:20px; height:2px; background:var(--emerald); display:block; }
+
+    .sec-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 800;
+      letter-spacing: -1px; color: #fff; margin-bottom: 1rem; line-height: 1.1;
+    }
+    .sec-sub { color: rgba(255,255,255,0.5); font-size: 1.05rem; line-height: 1.7; max-width: 540px; }
+
+    /* ── Split layout ── */
+    .split { display: flex; gap: 5rem; align-items: center; }
+    .split.rev { flex-direction: row-reverse; }
+    .split-img { flex: 1; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,0.06); }
+    .split-img img { width: 100%; height: 420px; object-fit: cover; display: block; transition: transform 0.6s ease; }
+    .split-img:hover img { transform: scale(1.03); }
+    .split-text { flex: 1; }
+
+    /* ── Check list ── */
+    .check-list { list-style: none; padding: 0; margin: 2rem 0; display: flex; flex-direction: column; gap: 0.9rem; }
+    .check-list li { display: flex; align-items: flex-start; gap: 0.8rem; color: rgba(255,255,255,0.65); font-size: 0.95rem; }
+    .check-list li .ck { color: var(--emerald); font-size: 1rem; margin-top: 0.1rem; flex-shrink: 0; }
+
+    /* ── Metrics row ── */
+    .metric-row { display: flex; gap: 2.5rem; margin-top: 2rem; flex-wrap: wrap; }
+    .metric strong { display: block; font-size: 2.2rem; font-weight: 800; color: var(--emerald); font-family: 'Space Grotesk', sans-serif; }
+    .metric span { font-size: 0.8rem; color: rgba(255,255,255,0.45); text-transform: uppercase; letter-spacing: 1px; }
+
+    /* ── Project cards ── */
+    .proj-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 4rem; }
+    .proj-card { border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,0.07); background: rgba(255,255,255,0.02); transition: all 0.3s; }
+    .proj-card:hover { border-color: var(--emerald); transform: translateY(-5px); box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
+    .proj-card img { width: 100%; height: 240px; object-fit: cover; display: block; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .proj-body { padding: 2rem; }
+    .proj-badge { display: inline-block; padding: 0.35rem 0.9rem; border-radius: 50px; font-size: 0.75rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 1rem; }
+    .proj-badge.pink { background: rgba(247,37,133,0.12); color: var(--emerald); border: 1px solid rgba(247,37,133,0.25); }
+    .proj-badge.purple { background: rgba(123,47,247,0.12); color: var(--violet); border: 1px solid rgba(123,47,247,0.25); }
+    .proj-card h3 { font-size: 1.4rem; font-weight: 800; color: #fff; margin-bottom: 0.8rem; font-family: 'Space Grotesk', sans-serif; }
+    .proj-card p { color: rgba(255,255,255,0.55); font-size: 0.95rem; line-height: 1.7; margin-bottom: 1.5rem; }
+    .proj-metrics { display: flex; gap: 2rem; }
+    .proj-metrics .m strong { display: block; font-size: 1.6rem; font-weight: 800; font-family: 'Space Grotesk', sans-serif; }
+    .proj-metrics .m.pink strong { color: var(--emerald); }
+    .proj-metrics .m.purple strong { color: var(--violet); }
+    .proj-metrics .m span { font-size: 0.78rem; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 1px; }
+
+    @media (max-width: 1100px) {
+      .hero-wrap { flex-direction: column; padding: 8rem 2rem 4rem; }
+      .split, .split.rev { flex-direction: column; gap: 2rem; }
+      .proj-grid { grid-template-columns: 1fr; }
+      .home-section { padding: 4rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div id="bg-canvas"></div>
+
+  <header class="nav">
+    <a href="index.html" class="logo-link"><div role="img" aria-label="Stackly Logo" class="brand-logo-img" style="height:42px !important;width:210px !important;display:block !important;"></div></a>
+    <nav class="links" id="site-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="tech.html">Solutions</a>
+      <a href="careers.html">Careers</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <div style="display:flex;gap:.8rem;">
+        <button class="btn" onclick="window.location='login.html'">Log in</button>
+        <button class="btn primary" onclick="window.location='signup.html'">Get started</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="page active">
+
+    <!-- ═══════════════════════════════ HERO ═══════════════════════════════ -->
+    <div id="home-hero-container" style="position: relative; width: 100%; min-height: 100vh; overflow: hidden;">
+
+      <!-- Animated Background Slideshow -->
+      <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; background: #050508;">
+        <style>
+          .bg-slideshow {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover; object-position: center;
+            opacity: 0; animation: bg-fade 18s infinite;
+          }
+          .bg-slide-1 { animation-delay: 0s; }
+          .bg-slide-2 { animation-delay: 6s; }
+          .bg-slide-3 { animation-delay: 12s; }
+          @keyframes bg-fade {
+            0%   { opacity: 0; transform: scale(1.0); }
+            15%  { opacity: 1; }
+            33%  { opacity: 1; }
+            48%  { opacity: 0; }
+            100% { opacity: 0; transform: scale(1.06); }
+          }
+
+          /* Hero grid & badge styles */
+          .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; width: 100%; max-width: 1360px; margin: 0 auto; padding: 9rem 3rem 6rem; position: relative; z-index: 3; }
+          .hero-eyebrow { display: inline-flex; align-items: center; gap: 0.55rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #10b981; margin-bottom: 1.6rem; }
+          .hero-eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: #10b981; box-shadow: 0 0 10px #10b981; animation: pulse 2s infinite; }
+          .hero-eyebrow-line { width: 28px; height: 2px; background: linear-gradient(90deg, #10b981, transparent); }
+          .hero-h1-new { font-family: 'Space Grotesk', sans-serif; font-size: clamp(3rem, 4.5vw, 5rem); font-weight: 800; line-height: 1.05; letter-spacing: -2.5px; color: #fff; margin-bottom: 1.6rem; }
+          .hero-h1-new .grad-line { background: linear-gradient(135deg, #f72585 0%, #7b2ff7 50%, #38bdf8 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+          .hero-sub-new { font-size: 1.1rem; color: rgba(255,255,255,0.5); line-height: 1.8; max-width: 500px; margin-bottom: 2.8rem; }
+          .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 3.5rem; }
+          .hero-cta-main { padding: 1rem 2.2rem; font-size: 1rem; font-weight: 700; border-radius: 12px; background: linear-gradient(135deg, #10b981, #7b2ff7); color: #fff; border: none; cursor: pointer; transition: all 0.28s; letter-spacing: 0.2px; box-shadow: 0 8px 30px rgba(16,185,129,0.3); }
+          .hero-cta-main:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(16,185,129,0.45); filter: brightness(1.1); }
+          .hero-cta-ghost { padding: 1rem 2.2rem; font-size: 1rem; font-weight: 600; border-radius: 12px; background: rgba(255,255,255,0.04); color: rgba(255,255,255,0.85); border: 1px solid rgba(255,255,255,0.12); cursor: pointer; transition: all 0.28s; backdrop-filter: blur(10px); }
+          .hero-cta-ghost:hover { border-color: #10b981; color: #10b981; background: rgba(16,185,129,0.08); transform: translateY(-2px); }
+
+          /* Stat strip */
+          .hero-stat-strip { display: flex; gap: 0; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; overflow: hidden; background: rgba(255,255,255,0.02); backdrop-filter: blur(12px); }
+          .hero-stat-item { flex: 1; padding: 1.2rem 1.5rem; border-right: 1px solid rgba(255,255,255,0.07); transition: background 0.25s; }
+          .hero-stat-item:last-child { border-right: none; }
+          .hero-stat-item:hover { background: rgba(255,255,255,0.04); }
+          .hero-stat-num { font-family: 'Space Grotesk', sans-serif; font-size: 1.8rem; font-weight: 800; color: #fff; line-height: 1; margin-bottom: 0.3rem; }
+          .hero-stat-label { font-size: 0.7rem; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 1.5px; font-weight: 600; }
+
+          /* Telemetry card */
+          .tele-card { background: rgba(12,12,20,0.7); backdrop-filter: blur(24px); border: 1px solid rgba(255,255,255,0.1); border-radius: 28px; padding: 2.2rem; box-shadow: 0 40px 100px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.06); }
+          .tele-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2rem; }
+          .tele-title { font-family: 'Space Grotesk', sans-serif; font-size: 1.15rem; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 0.65rem; }
+          .tele-live { display: flex; align-items: center; gap: 0.4rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 1.5px; color: #10b981; text-transform: uppercase; background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.25); padding: 0.35rem 0.75rem; border-radius: 20px; }
+          .tele-live-dot { width: 6px; height: 6px; border-radius: 50%; background: #10b981; animation: pulse 1.5s infinite; }
+
+          /* Metric rows */
+          .tele-metric { margin-bottom: 1.5rem; }
+          .tele-metric-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem; }
+          .tele-metric-name { font-size: 0.88rem; color: rgba(255,255,255,0.6); font-weight: 600; }
+          .tele-metric-val { font-family: 'Space Grotesk', sans-serif; font-size: 1rem; font-weight: 800; }
+          .tele-bar { width: 100%; height: 5px; background: rgba(255,255,255,0.07); border-radius: 10px; overflow: hidden; }
+          .tele-bar-fill { height: 100%; border-radius: 10px; transition: width 1.5s ease; }
+
+          /* Mini-stat grid */
+          .tele-mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin-top: 1.6rem; }
+          .tele-mini { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); border-radius: 14px; padding: 1.1rem 1.2rem; transition: all 0.25s; }
+          .tele-mini:hover { border-color: rgba(255,255,255,0.15); background: rgba(255,255,255,0.07); transform: translateY(-2px); }
+          .tele-mini-label { font-size: 0.68rem; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 1.5px; font-weight: 600; margin-bottom: 0.5rem; }
+          .tele-mini-val { font-family: 'Space Grotesk', sans-serif; font-size: 2rem; font-weight: 800; line-height: 1; }
+
+          @media (max-width: 1100px) {
+            .hero-grid { grid-template-columns: 1fr; padding: 8rem 1.5rem 4rem; gap: 3rem; }
+            .hero-stat-strip { flex-wrap: wrap; }
+            .hero-stat-item { min-width: 45%; }
+          }
+        </style>
+        <img src="assets/hero_bright.webp"      class="bg-slideshow bg-slide-1" alt="Enterprise IT Office">
+        <img src="assets/hero_bright_team.webp" class="bg-slideshow bg-slide-2" alt="Enterprise IT Team">
+        <img src="assets/hero_bright_tech.webp" class="bg-slideshow bg-slide-3" alt="Enterprise Data Center">
+      </div>
+
+      <!-- Rich dark overlay with directional gradient -->
+      <div style="position:absolute;inset:0;z-index:1;background:linear-gradient(110deg,rgba(5,5,8,0.97) 0%,rgba(5,5,8,0.82) 45%,rgba(5,5,8,0.35) 100%);"></div>
+      <!-- Bottom vignette -->
+      <div style="position:absolute;bottom:0;left:0;right:0;height:180px;z-index:1;background:linear-gradient(to top,rgba(5,5,8,1),transparent);"></div>
+
+      <!-- ── HERO GRID ── -->
+      <div class="hero-grid">
+
+        <!-- LEFT — Copy -->
+        <div class="reveal-right">
+          <div class="hero-eyebrow">
+            <span class="hero-eyebrow-dot"></span>
+            <span class="hero-eyebrow-line"></span>
+            Anchorpoint Systems
+          </div>
+
+          <h1 class="hero-h1-new">
+            Enterprise IT &amp;<br>
+            <span class="grad-line">Software Solutions</span>
+          </h1>
+
+          <p class="hero-sub-new">We architect, build, and scale high-performance software and infrastructure for forward-thinking enterprises.</p>
+
+          <div class="hero-ctas">
+            <button class="hero-cta-main" onclick="window.location='404.html'">
+              📞 &nbsp;Book a strategy call
+            </button>
+            <button class="hero-cta-ghost" onclick="window.location='404.html'">
+              Explore projects &nbsp;→
+            </button>
+          </div>
+
+          <!-- Stat strip -->
+          <div class="hero-stat-strip">
+            <div class="hero-stat-item">
+              <div class="hero-stat-num" style="color:#10b981;">24/7</div>
+              <div class="hero-stat-label">Global Support</div>
+            </div>
+            <div class="hero-stat-item">
+              <div class="hero-stat-num reveal" data-count-to="100" data-suffix="+">0+</div>
+              <div class="hero-stat-label">Enterprise Projects</div>
+            </div>
+            <div class="hero-stat-item">
+              <div class="hero-stat-num" style="color:#f72585;">14</div>
+              <div class="hero-stat-label">Global Regions</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT — Telemetry Card -->
+        <div class="reveal-left" style="position:relative;">
+
+          <!-- Ambient glow blobs -->
+          <div style="position:absolute;top:-60px;right:-60px;width:220px;height:220px;background:radial-gradient(circle,rgba(247,37,133,0.18) 0%,transparent 70%);pointer-events:none;z-index:0;"></div>
+          <div style="position:absolute;bottom:-40px;left:-40px;width:180px;height:180px;background:radial-gradient(circle,rgba(16,185,129,0.15) 0%,transparent 70%);pointer-events:none;z-index:0;"></div>
+
+          <div class="tele-card" style="position:relative;z-index:1;">
+            <!-- Header -->
+            <div class="tele-header">
+              <div class="tele-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                Live Project Telemetry
+              </div>
+              <div class="tele-live"><span class="tele-live-dot"></span>LIVE</div>
+            </div>
+
+            <!-- Metric 1 — System Uptime -->
+            <div class="tele-metric">
+              <div class="tele-metric-row">
+                <span class="tele-metric-name">System Uptime</span>
+                <span class="tele-metric-val reveal" data-count-to="99.99" data-suffix="%" style="color:#10b981;">0%</span>
+              </div>
+              <div class="tele-bar">
+                <div class="tele-bar-fill reveal-left" style="width:100%;background:linear-gradient(90deg,#10b981,#38bdf8);"></div>
+              </div>
+            </div>
+
+            <!-- Metric 2 — API Latency -->
+            <div class="tele-metric">
+              <div class="tele-metric-row">
+                <span class="tele-metric-name">API Latency</span>
+                <span class="tele-metric-val" style="color:#7b2ff7;"><span class="reveal" data-count-to="42">0</span>ms</span>
+              </div>
+              <div class="tele-bar">
+                <div class="tele-bar-fill reveal-left" style="width:18%;background:linear-gradient(90deg,#7b2ff7,#f72585);transition-delay:0.3s;"></div>
+              </div>
+            </div>
+
+            <!-- Metric 3 — Deployments/Day -->
+            <div class="tele-metric" style="margin-bottom:0;">
+              <div class="tele-metric-row">
+                <span class="tele-metric-name">Deployment Success Rate</span>
+                <span class="tele-metric-val" style="color:#f59e0b;">98.7%</span>
+              </div>
+              <div class="tele-bar">
+                <div class="tele-bar-fill reveal-left" style="width:98%;background:linear-gradient(90deg,#f59e0b,#f43f5e);transition-delay:0.5s;"></div>
+              </div>
+            </div>
+
+            <!-- Mini stat grid -->
+            <div class="tele-mini-grid">
+              <div class="tele-mini">
+                <div class="tele-mini-label">Active Regions</div>
+                <div class="tele-mini-val reveal" data-count-to="14" style="color:#38bdf8;">0</div>
+              </div>
+              <div class="tele-mini">
+                <div class="tele-mini-label">Deployments</div>
+                <div class="tele-mini-val reveal" data-count-to="482" style="color:#f72585;">0</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating badge -->
+          <div class="reveal-up" style="position:absolute;bottom:-20px;right:24px;background:linear-gradient(135deg,#10b981,#7b2ff7);padding:0.9rem 1.3rem;border-radius:16px;box-shadow:0 16px 40px rgba(16,185,129,0.35);display:flex;align-items:center;gap:0.6rem;z-index:2;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <span style="font-size:0.78rem;font-weight:700;color:#fff;letter-spacing:0.5px;">99.99% Uptime SLA</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════ GLOBAL INFRA ═══════════════════════ -->
+    <div class="home-section-dark">
+      <div class="home-section">
+        <div class="split">
+          <div class="split-img reveal-left">
+            <img src="assets/global_infra.webp" alt="Global Data Center Infrastructure">
+          </div>
+          <div class="split-text reveal-right">
+            <div class="sec-label">Global Network</div>
+            <h2 class="sec-title">Global Scale Infrastructure</h2>
+            <p class="sec-sub">Deploy workloads closer to your users. Our globally distributed architecture spans 14 geographic regions across AWS, GCP, and Azure.</p>
+            <ul class="check-list">
+              <li><span class="ck">✓</span>Sub-50ms latency globally with follow-the-sun engineering</li>
+              <li><span class="ck">✓</span>Active-active failover clusters — automatic rerouting in milliseconds</li>
+              <li><span class="ck">✓</span>Edge caching and enterprise-grade DDoS mitigation</li>
+            </ul>
+            <div class="metric-row">
+              <div class="metric reveal"><strong data-count-to="14">0</strong><span>Global Regions</span></div>
+              <div class="metric reveal"><strong data-count-to="50" data-suffix="ms">&lt;0ms</strong><span>Global Latency</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════ CYBERSECURITY ═══════════════════════ -->
+    <div class="home-section">
+      <div class="split rev">
+        <div class="split-img reveal-left">
+          <img src="assets/cyber_soc.webp" alt="Cybersecurity Operations Dashboard">
+        </div>
+        <div class="split-text reveal-right">
+          <div class="sec-label">Military-Grade Security</div>
+          <h2 class="sec-title">Zero-Trust Cybersecurity</h2>
+          <p class="sec-sub">Advanced threat detection and mitigation. Our dedicated Security Operations Center monitors your traffic in real-time using ML threat detection models.</p>
+          <ul class="check-list">
+            <li><span class="ck" style="color:var(--violet);">✓</span>24/7 SIEM monitoring — zero blind spots</li>
+            <li><span class="ck" style="color:var(--violet);">✓</span>Automated penetration testing pipelines</li>
+            <li><span class="ck" style="color:var(--violet);">✓</span>Strict Identity and Access Management</li>
+          </ul>
+          <div class="metric-row">
+            <div class="metric"><strong>&lt;5min</strong><span>Threat Detection</span></div>
+            <div class="metric"><strong>0</strong><span>Client Breaches</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════ PROJECTS ════════════════════════════ -->
+    <div class="home-section-dark">
+      <div class="home-section">
+        <div style="text-align:center;margin-bottom:1rem;">
+          <div class="sec-label" style="justify-content:center;"><span></span>Case Studies<span></span></div>
+          <h2 class="sec-title" style="margin:0 auto;">Featured IT Projects</h2>
+          <p style="color:rgba(255,255,255,0.5);margin:1rem auto 0;max-width:550px;font-size:1.05rem;line-height:1.7;">Real-world examples of how our technical engineering drives massive ROI.</p>
+        </div>
+
+        <div class="proj-grid">
+          <!-- Project 1 -->
+          <div class="proj-card">
+            <img src="assets/project_ecommerce.webp" alt="E-Commerce Replatforming">
+            <div class="proj-body">
+              <span class="proj-badge pink">High-Throughput Architecture</span>
+              <h3>Global E-Commerce Replatforming</h3>
+              <p>We architected a high-throughput, headless e-commerce architecture capable of handling 50,000+ transactions per second during peak Black Friday events.</p>
+              <div class="proj-metrics">
+                <div class="m pink"><strong>50k+</strong><span>TPS Handled</span></div>
+                <div class="m pink"><strong>18%</strong><span>Conversion Lift</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 2 -->
+            <div class="proj-card tilt-card">
+              <img src="assets/project_ai.webp" alt="Predictive AI Logistics">
+              <div class="proj-body">
+                <span class="proj-badge purple">Machine Learning &amp; Data</span>
+                <h3>Predictive AI Logistics Network</h3>
+                <p>Deployed a machine learning model pipeline that ingests real-time supply chain data to predict inventory shortages before they happen.</p>
+                <div class="proj-metrics">
+                  <div class="m purple"><strong>&gt;$2M</strong><span>Annual Savings</span></div>
+                  <div class="m purple"><strong>99%</strong><span>Prediction Accuracy</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="proj-card tilt-card">
+              <img src="assets/service_cloud.webp" alt="Cloud Migration">
+              <div class="proj-body">
+                <span class="proj-badge" style="background: rgba(56,189,248,0.12); color: var(--sky); border: 1px solid rgba(56,189,248,0.25);">Cloud Architecture</span>
+                <h3>Global Infrastructure Migration</h3>
+                <p>Migrated 400+ legacy on-premise applications to a scalable multi-cloud Kubernetes environment with zero downtime.</p>
+                <div class="proj-metrics">
+                  <div class="m" style="color: var(--sky);"><strong>99.99%</strong><span style="color:rgba(255,255,255,0.4);">System Uptime</span></div>
+                  <div class="m" style="color: var(--sky);"><strong>60%</strong><span style="color:rgba(255,255,255,0.4);">Cost Reduction</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════ WHY US ══════════════════════════════ -->
+    <div class="home-section">
+      <div style="text-align:center;margin-bottom:4rem;">
+        <div class="sec-label" style="justify-content:center;"><span></span>Why Anchorpoint<span></span></div>
+        <h2 class="sec-title" style="margin:0 auto;">Why modern teams choose us</h2>
+        <p style="color:rgba(255,255,255,0.5);margin:1rem auto 0;max-width:560px;font-size:1.05rem;line-height:1.7;">We combine technical expertise, thoughtful design, and dependable support to turn ideas into high-performing digital products.</p>
+      </div>
+      <div class="reveal-stagger cols-4" style="display:grid;gap:1.5rem;">
+        <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:16px;padding:2rem;transition:all 0.3s;" onmouseover="this.style.borderColor='var(--emerald)';this.style.transform='translateY(-5px)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.07)';this.style.transform='translateY(0)'">
+          <div style="font-size:2.2rem;margin-bottom:1.2rem;">⚙️</div>
+          <h3 style="font-size:1.15rem;font-weight:700;color:#fff;margin-bottom:0.7rem;">Custom Software</h3>
+          <p style="color:rgba(255,255,255,0.5);font-size:0.9rem;line-height:1.6;">Web, mobile, and SaaS platforms designed around your business goals and growth plans.</p>
+        </div>
+        <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:16px;padding:2rem;transition:all 0.3s;" onmouseover="this.style.borderColor='var(--emerald)';this.style.transform='translateY(-5px)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.07)';this.style.transform='translateY(0)'">
+          <div style="font-size:2.2rem;margin-bottom:1.2rem;">☁️</div>
+          <h3 style="font-size:1.15rem;font-weight:700;color:#fff;margin-bottom:0.7rem;">Cloud &amp; DevOps</h3>
+          <p style="color:rgba(255,255,255,0.5);font-size:0.9rem;line-height:1.6;">Reliable infrastructure, automation, and deployment pipelines built for speed and security.</p>
+        </div>
+        <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:16px;padding:2rem;transition:all 0.3s;" onmouseover="this.style.borderColor='var(--violet)';this.style.transform='translateY(-5px)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.07)';this.style.transform='translateY(0)'">
+          <div style="font-size:2.2rem;margin-bottom:1.2rem;">🛡️</div>
+          <h3 style="font-size:1.15rem;font-weight:700;color:#fff;margin-bottom:0.7rem;">Cybersecurity</h3>
+          <p style="color:rgba(255,255,255,0.5);font-size:0.9rem;line-height:1.6;">Protection-first systems that help secure data, users, and critical business processes.</p>
+        </div>
+        <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:16px;padding:2rem;transition:all 0.3s;" onmouseover="this.style.borderColor='var(--violet)';this.style.transform='translateY(-5px)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.07)';this.style.transform='translateY(0)'">
+          <div style="font-size:2.2rem;margin-bottom:1.2rem;">🤝</div>
+          <h3 style="font-size:1.15rem;font-weight:700;color:#fff;margin-bottom:0.7rem;">Dedicated Support</h3>
+          <p style="color:rgba(255,255,255,0.5);font-size:0.9rem;line-height:1.6;">Ongoing maintenance, optimization, and strategic guidance from a team that stays close to your product.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════ SOLUTIONS STRIP ═══════════════════ -->
+    <div class="home-section-dark">
+      <div class="home-section">
+        <div style="text-align:center;margin-bottom:4rem;">
+          <div class="sec-label" style="justify-content:center;"><span></span>Solutions we deliver<span></span></div>
+          <h2 class="sec-title" style="margin:0 auto;">End-to-end IT capabilities</h2>
+        </div>
+        <div class="reveal-stagger cols-3" style="display:grid;gap:2rem;">
+          <div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:14px;padding:2rem;transition:all 0.3s ease; display:flex; flex-direction:column; height:100%;" onmouseover="this.style.borderColor='#f72585';this.style.transform='translateY(-6px)';this.style.boxShadow='0 10px 30px rgba(247,37,133,0.12)';" onmouseout="this.style.borderColor='rgba(255,255,255,0.06)';this.style.transform='translateY(0)';this.style.boxShadow='none';">
+            <div style="font-size:0.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#f72585;margin-bottom:1rem;">Enterprise SaaS</div>
+            <h3 style="font-size:1.3rem;color:#fff;margin-bottom:0.8rem;">Scalable SaaS Platforms</h3>
+            <p style="color:rgba(255,255,255,0.5);font-size:0.9rem;line-height:1.7;">Multi-tenant, API-first SaaS architectures built to support thousands of concurrent business users with zero degradation.</p>
+            <button class="btn" style="margin-top: auto; background: #f72585; border: none; color: #fff; width: 100%; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.8';" onmouseout="this.style.opacity='1';" onclick="window.location='404.html'">Learn more</button>
+          </div>
+          <div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:14px;padding:2rem;transition:all 0.3s ease; display:flex; flex-direction:column; height:100%;" onmouseover="this.style.borderColor='#38bdf8';this.style.transform='translateY(-6px)';this.style.boxShadow='0 10px 30px rgba(56,189,248,0.12)';" onmouseout="this.style.borderColor='rgba(255,255,255,0.06)';this.style.transform='translateY(0)';this.style.boxShadow='none';">
+            <div style="font-size:0.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#38bdf8;margin-bottom:1rem;">Data Engineering</div>
+            <h3 style="font-size:1.3rem;color:#fff;margin-bottom:0.8rem;">Real-Time Data Pipelines</h3>
+            <p style="color:rgba(255,255,255,0.5);font-size:0.9rem;line-height:1.7;">Apache Kafka and Flink streaming pipelines that process millions of events per second, feeding live business intelligence dashboards.</p>
+            <button class="btn" style="margin-top: auto; background: #38bdf8; border: none; color: #fff; width: 100%; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.8';" onmouseout="this.style.opacity='1';" onclick="window.location='404.html'">Learn more</button>
+          </div>
+          <div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:14px;padding:2rem;transition:all 0.3s ease; display:flex; flex-direction:column; height:100%;" onmouseover="this.style.borderColor='#8B5CF6';this.style.transform='translateY(-6px)';this.style.boxShadow='0 10px 30px rgba(139,92,246,0.12)';" onmouseout="this.style.borderColor='rgba(255,255,255,0.06)';this.style.transform='translateY(0)';this.style.boxShadow='none';">
+            <div style="font-size:0.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#8B5CF6;margin-bottom:1rem;">Infrastructure</div>
+            <h3 style="font-size:1.3rem;color:#fff;margin-bottom:0.8rem;">Multi-Cloud Architecture</h3>
+            <p style="color:rgba(255,255,255,0.5);font-size:0.9rem;line-height:1.7;">Vendor-neutral infrastructure across AWS, GCP, and Azure with active-active failover, auto-scaling, and FinOps cost governance.</p>
+            <button class="btn" style="margin-top: auto; background: #8B5CF6; border: none; color: #fff; width: 100%; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.8';" onmouseout="this.style.opacity='1';" onclick="window.location='404.html'">Learn more</button>
+          </div>
+          <div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:14px;padding:2rem;transition:all 0.3s ease; display:flex; flex-direction:column; height:100%;" onmouseover="this.style.borderColor='#f59e0b';this.style.transform='translateY(-6px)';this.style.boxShadow='0 10px 30px rgba(245,158,11,0.12)';" onmouseout="this.style.borderColor='rgba(255,255,255,0.06)';this.style.transform='translateY(0)';this.style.boxShadow='none';">
+            <div style="font-size:0.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#f59e0b;margin-bottom:1rem;">Applied AI</div>
+            <h3 style="font-size:1.3rem;color:#fff;margin-bottom:0.8rem;">AI-Powered Automation</h3>
+            <p style="color:rgba(255,255,255,0.5);font-size:0.9rem;line-height:1.7;">Custom machine learning models and LLM-powered workflows that automate complex decisions and reduce operational overhead by 40–60%.</p>
+            <button class="btn" style="margin-top: auto; background: #f59e0b; border: none; color: #fff; width: 100%; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.8';" onmouseout="this.style.opacity='1';" onclick="window.location='404.html'">Learn more</button>
+          </div>
+          <div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:14px;padding:2rem;transition:all 0.3s ease; display:flex; flex-direction:column; height:100%;" onmouseover="this.style.borderColor='#f43f5e';this.style.transform='translateY(-6px)';this.style.boxShadow='0 10px 30px rgba(244,63,94,0.12)';" onmouseout="this.style.borderColor='rgba(255,255,255,0.06)';this.style.transform='translateY(0)';this.style.boxShadow='none';">
+            <div style="font-size:0.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#f43f5e;margin-bottom:1rem;">Compliance</div>
+            <h3 style="font-size:1.3rem;color:#fff;margin-bottom:0.8rem;">Regulatory &amp; Compliance</h3>
+            <p style="color:rgba(255,255,255,0.5);font-size:0.9rem;line-height:1.7;">SOC 2 Type II, ISO 27001, GDPR, and HIPAA compliance engineering — delivered in under 90 days with our battle-tested framework.</p>
+            <button class="btn" style="margin-top: auto; background: #f43f5e; border: none; color: #fff; width: 100%; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.8';" onmouseout="this.style.opacity='1';" onclick="window.location='404.html'">Learn more</button>
+          </div>
+          <div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:14px;padding:2rem;transition:all 0.3s ease; display:flex; flex-direction:column; height:100%;" onmouseover="this.style.borderColor='#10b981';this.style.transform='translateY(-6px)';this.style.boxShadow='0 10px 30px rgba(16,185,129,0.12)';" onmouseout="this.style.borderColor='rgba(255,255,255,0.06)';this.style.transform='translateY(0)';this.style.boxShadow='none';">
+            <div style="font-size:0.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#10b981;margin-bottom:1rem;">Mobile</div>
+            <h3 style="font-size:1.3rem;color:#fff;margin-bottom:0.8rem;">Mobile &amp; Cross-Platform</h3>
+            <p style="color:rgba(255,255,255,0.5);font-size:0.9rem;line-height:1.7;">React Native and Swift apps with enterprise-grade authentication, offline-first architectures, and App Store / Play Store deployment.</p>
+            <button class="btn" style="margin-top: auto; background: #10b981; border: none; color: #fff; width: 100%; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.8';" onmouseout="this.style.opacity='1';" onclick="window.location='404.html'">Learn more</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════ TESTIMONIALS ══════════════════════ -->
+    <div class="home-section">
+      <div style="text-align:center;margin-bottom:4rem;">
+        <div class="sec-label" style="justify-content:center;"><span></span>Client Stories<span></span></div>
+        <h2 class="sec-title" style="margin:0 auto;">Trusted by engineering leaders worldwide</h2>
+      </div>
+      <div class="reveal-stagger" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));gap:2rem;">
+        <!-- Testimonial 1 -->
+        <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-left:4px solid var(--emerald);border-radius:16px;padding:2.5rem;display:flex;flex-direction:column;transition:all 0.3s ease;" onmouseover="this.style.transform='translateY(-5px)';this.style.borderColor='var(--emerald)';" onmouseout="this.style.transform='translateY(0)';this.style.borderColor='rgba(255,255,255,0.07)';">
+          <p style="font-size:1.05rem;font-style:italic;color:rgba(255,255,255,0.8);line-height:1.8;margin-bottom:2rem;flex-grow:1;">"Anchorpoint completely overhauled our legacy billing system with zero downtime. Their engineers are top-tier and their communication is unmatched. They are a true long-term partner."</p>
+          <div style="display:flex;align-items:center;gap:1rem;">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.15);">
+              <defs>
+                <linearGradient id="clientGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f72585" />
+                  <stop offset="100%" stop-color="#7b2ff7" />
+                </linearGradient>
+              </defs>
+              <circle cx="50" cy="50" r="50" fill="url(#clientGrad1)" />
+              <circle cx="50" cy="37" r="16" fill="rgba(255,255,255,0.92)" />
+              <path d="M22,76 C22,62 34,54 50,54 C66,54 78,62 78,76 C78,81 78,85 78,85 L22,85 C22,85 22,81 22,76 Z" fill="rgba(255,255,255,0.92)" />
+            </svg>
+            <div><div style="font-weight:700;color:#fff;font-size:0.95rem;">Michael Davis</div><div style="color:rgba(255,255,255,0.4);font-size:0.82rem;">CTO, Global Logistics Network</div></div>
+          </div>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-left:4px solid var(--violet);border-radius:16px;padding:2.5rem;display:flex;flex-direction:column;transition:all 0.3s ease;" onmouseover="this.style.transform='translateY(-5px)';this.style.borderColor='var(--violet)';" onmouseout="this.style.transform='translateY(0)';this.style.borderColor='rgba(255,255,255,0.07)';">
+          <p style="font-size:1.05rem;font-style:italic;color:rgba(255,255,255,0.8);line-height:1.8;margin-bottom:2rem;flex-grow:1;">"We needed to hit a strict regulatory compliance deadline for our healthcare app. The team at Anchorpoint delivered a secure, scalable AWS architecture ahead of schedule."</p>
+          <div style="display:flex;align-items:center;gap:1rem;">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.15);">
+              <defs>
+                <linearGradient id="clientGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#7b2ff7" />
+                  <stop offset="100%" stop-color="#38bdf8" />
+                </linearGradient>
+              </defs>
+              <circle cx="50" cy="50" r="50" fill="url(#clientGrad2)" />
+              <circle cx="50" cy="37" r="16" fill="rgba(255,255,255,0.92)" />
+              <path d="M22,76 C22,62 34,54 50,54 C66,54 78,62 78,76 C78,81 78,85 78,85 L22,85 C22,85 22,81 22,76 Z" fill="rgba(255,255,255,0.92)" />
+            </svg>
+            <div><div style="font-weight:700;color:#fff;font-size:0.95rem;">Sarah Jenkins</div><div style="color:rgba(255,255,255,0.4);font-size:0.82rem;">VP Engineering, MediCare Tech</div></div>
+          </div>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-left:4px solid var(--emerald);border-radius:16px;padding:2.5rem;display:flex;flex-direction:column;transition:all 0.3s ease;" onmouseover="this.style.transform='translateY(-5px)';this.style.borderColor='var(--emerald)';" onmouseout="this.style.transform='translateY(0)';this.style.borderColor='rgba(255,255,255,0.07)';">
+          <p style="font-size:1.05rem;font-style:italic;color:rgba(255,255,255,0.8);line-height:1.8;margin-bottom:2rem;flex-grow:1;">"The AI pipeline Anchorpoint built predicts our inventory shortfalls 3 weeks in advance. We've eliminated emergency procurement entirely. The ROI was positive in month two."</p>
+          <div style="display:flex;align-items:center;gap:1rem;">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.15);">
+              <defs>
+                <linearGradient id="clientGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#38bdf8" />
+                  <stop offset="100%" stop-color="#10b981" />
+                </linearGradient>
+              </defs>
+              <circle cx="50" cy="50" r="50" fill="url(#clientGrad3)" />
+              <circle cx="50" cy="37" r="16" fill="rgba(255,255,255,0.92)" />
+              <path d="M22,76 C22,62 34,54 50,54 C66,54 78,62 78,76 C78,81 78,85 78,85 L22,85 C22,85 22,81 22,76 Z" fill="rgba(255,255,255,0.92)" />
+            </svg>
+            <div><div style="font-weight:700;color:#fff;font-size:0.95rem;">Rajan Kumar</div><div style="color:rgba(255,255,255,0.4);font-size:0.82rem;">COO, Apex Supply Chain India</div></div>
+          </div>
+        </div>
+
+        <!-- Testimonial 4 -->
+        <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-left:4px solid var(--violet);border-radius:16px;padding:2.5rem;display:flex;flex-direction:column;transition:all 0.3s ease;" onmouseover="this.style.transform='translateY(-5px)';this.style.borderColor='var(--violet)';" onmouseout="this.style.transform='translateY(0)';this.style.borderColor='rgba(255,255,255,0.07)';">
+          <p style="font-size:1.05rem;font-style:italic;color:rgba(255,255,255,0.8);line-height:1.8;margin-bottom:2rem;flex-grow:1;">"Their cybersecurity team conducted a thorough penetration test and zero-trust audit. They pinpointed critical vulnerabilities we missed and helped us resolve them in days."</p>
+          <div style="display:flex;align-items:center;gap:1rem;">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.15);">
+              <defs>
+                <linearGradient id="clientGrad4" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f43f5e" />
+                  <stop offset="100%" stop-color="#f72585" />
+                </linearGradient>
+              </defs>
+              <circle cx="50" cy="50" r="50" fill="url(#clientGrad4)" />
+              <circle cx="50" cy="37" r="16" fill="rgba(255,255,255,0.92)" />
+              <path d="M22,76 C22,62 34,54 50,54 C66,54 78,62 78,76 C78,81 78,85 78,85 L22,85 C22,85 22,81 22,76 Z" fill="rgba(255,255,255,0.92)" />
+            </svg>
+            <div><div style="font-weight:700;color:#fff;font-size:0.95rem;">Elena Rostova</div><div style="color:rgba(255,255,255,0.4);font-size:0.82rem;">VP of Security, FinTech Secure</div></div>
+          </div>
+        </div>
+
+        <!-- Testimonial 5 -->
+        <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-left:4px solid var(--emerald);border-radius:16px;padding:2.5rem;display:flex;flex-direction:column;transition:all 0.3s ease;" onmouseover="this.style.transform='translateY(-5px)';this.style.borderColor='var(--emerald)';" onmouseout="this.style.transform='translateY(0)';this.style.borderColor='rgba(255,255,255,0.07)';">
+          <p style="font-size:1.05rem;font-style:italic;color:rgba(255,255,255,0.8);line-height:1.8;margin-bottom:2rem;flex-grow:1;">"Their cloud architects migrated our massive Kubernetes clusters to a multi-region automated setup. Our monthly hosting bills dropped by 35% while increasing uptime."</p>
+          <div style="display:flex;align-items:center;gap:1rem;">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.15);">
+              <defs>
+                <linearGradient id="clientGrad5" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f59e0b" />
+                  <stop offset="100%" stop-color="#f43f5e" />
+                </linearGradient>
+              </defs>
+              <circle cx="50" cy="50" r="50" fill="url(#clientGrad5)" />
+              <circle cx="50" cy="37" r="16" fill="rgba(255,255,255,0.92)" />
+              <path d="M22,76 C22,62 34,54 50,54 C66,54 78,62 78,76 C78,81 78,85 78,85 L22,85 C22,85 22,81 22,76 Z" fill="rgba(255,255,255,0.92)" />
+            </svg>
+            <div><div style="font-weight:700;color:#fff;font-size:0.95rem;">David Chen</div><div style="color:rgba(255,255,255,0.4);font-size:0.82rem;">Chief Architect, CloudScale Inc.</div></div>
+          </div>
+        </div>
+
+        <!-- Testimonial 6 -->
+        <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-left:4px solid var(--violet);border-radius:16px;padding:2.5rem;display:flex;flex-direction:column;transition:all 0.3s ease;" onmouseover="this.style.transform='translateY(-5px)';this.style.borderColor='var(--violet)';" onmouseout="this.style.transform='translateY(0)';this.style.borderColor='rgba(255,255,255,0.07)';">
+          <p style="font-size:1.05rem;font-style:italic;color:rgba(255,255,255,0.8);line-height:1.8;margin-bottom:2rem;flex-grow:1;">"The custom SaaS inventory platform they built from the ground up handles over 50,000 active retail users seamlessly. Truly outstanding technical execution."</p>
+          <div style="display:flex;align-items:center;gap:1rem;">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.15);">
+              <defs>
+                <linearGradient id="clientGrad6" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#10b981" />
+                  <stop offset="100%" stop-color="#f59e0b" />
+                </linearGradient>
+              </defs>
+              <circle cx="50" cy="50" r="50" fill="url(#clientGrad6)" />
+              <circle cx="50" cy="37" r="16" fill="rgba(255,255,255,0.92)" />
+              <path d="M22,76 C22,62 34,54 50,54 C66,54 78,62 78,76 C78,81 78,85 78,85 L22,85 C22,85 22,81 22,76 Z" fill="rgba(255,255,255,0.92)" />
+            </svg>
+            <div><div style="font-weight:700;color:#fff;font-size:0.95rem;">Claire Henderson</div><div style="color:rgba(255,255,255,0.4);font-size:0.82rem;">Director of Product, RetailFlow</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+    <!-- ═══════════════════════════════ HOW WE WORK ═══════════════════════ -->
+    <div class="home-section-dark">
+      <div class="home-section">
+        <div style="text-align:center;margin-bottom:4rem;">
+          <div class="sec-label" style="justify-content:center;"><span></span>Our Process<span></span></div>
+          <h2 class="sec-title" style="margin:0 auto;">How we work</h2>
+          <p style="color:rgba(255,255,255,0.5);margin:1rem auto 0;max-width:500px;font-size:1.05rem;line-height:1.7;">Our streamlined delivery methodology is refined across 100+ enterprise projects.</p>
+        </div>
+        <div class="cols-4" style="display:grid;gap:2rem;position:relative;">
+          <div style="position:absolute;top:40px;left:10%;right:10%;height:2px;background:linear-gradient(90deg,var(--emerald),var(--violet));opacity:0.2;z-index:0;"></div>
+          <div style="text-align:center;position:relative;z-index:1;">
+            <div style="width:80px;height:80px;border-radius:50%;background:#0a0a10;border:2px solid var(--emerald);display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;font-size:1.4rem;font-weight:800;color:var(--emerald);box-shadow:0 0 25px rgba(247,37,133,0.2);font-family:'Space Grotesk',sans-serif;">01</div>
+            <h4 style="font-size:1.1rem;font-weight:700;color:#fff;margin-bottom:0.6rem;">Discovery</h4>
+            <p style="color:rgba(255,255,255,0.5);font-size:0.9rem;line-height:1.6;">Deep-dive into your architecture, codebase, and business requirements to map risks.</p>
+          </div>
+          <div style="text-align:center;position:relative;z-index:1;">
+            <div style="width:80px;height:80px;border-radius:50%;background:#0a0a10;border:2px solid var(--emerald);display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;font-size:1.4rem;font-weight:800;color:var(--emerald);box-shadow:0 0 25px rgba(247,37,133,0.2);font-family:'Space Grotesk',sans-serif;">02</div>
+            <h4 style="font-size:1.1rem;font-weight:700;color:#fff;margin-bottom:0.6rem;">Blueprint</h4>
+            <p style="color:rgba(255,255,255,0.5);font-size:0.9rem;line-height:1.6;">Produce a technical specification with threat models, DB schemas, and cloud topology.</p>
+          </div>
+          <div style="text-align:center;position:relative;z-index:1;">
+            <div style="width:80px;height:80px;border-radius:50%;background:#0a0a10;border:2px solid var(--violet);display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;font-size:1.4rem;font-weight:800;color:var(--violet);box-shadow:0 0 25px rgba(123,47,247,0.2);font-family:'Space Grotesk',sans-serif;">03</div>
+            <h4 style="font-size:1.1rem;font-weight:700;color:#fff;margin-bottom:0.6rem;">Build</h4>
+            <p style="color:rgba(255,255,255,0.5);font-size:0.9rem;line-height:1.6;">Execute in 2-week agile sprints with full staging access and daily deployment visibility.</p>
+          </div>
+          <div style="text-align:center;position:relative;z-index:1;">
+            <div style="width:80px;height:80px;border-radius:50%;background:#0a0a10;border:2px solid var(--violet);display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;font-size:1.4rem;font-weight:800;color:var(--violet);box-shadow:0 0 25px rgba(123,47,247,0.2);font-family:'Space Grotesk',sans-serif;">04</div>
+            <h4 style="font-size:1.1rem;font-weight:700;color:#fff;margin-bottom:0.6rem;">Scale</h4>
+            <p style="color:rgba(255,255,255,0.5);font-size:0.9rem;line-height:1.6;">SRE team handles 24/7 monitoring, patch management, and SLA-backed incident response.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════ TIMELINE ═══════════════════════════════ -->
+    <div class="home-section">
+      <div style="text-align:center;margin-bottom:4rem;">
+        <div class="sec-label" style="justify-content:center;"><span></span>Our Story &amp; Timeline<span></span></div>
+        <h2 class="sec-title" style="margin:0 auto;">A history of engineering milestones</h2>
+      </div>
+      <div class="ent-timeline">
+        <div class="ent-timeline-row reveal-up">
+          <div class="ent-timeline-year">2023</div>
+          <div class="ent-timeline-node"></div>
+          <div class="ent-timeline-card">
+            <h3>Founded & Seed Stage</h3>
+            <p>Started in a small garage in Bangalore, focused on cloud automation for enterprise startups. Secured initial seed funding from top tier angels.</p>
+          </div>
+        </div>
+
+        <div class="ent-timeline-row reveal-up" style="transition-delay:0.1s;">
+          <div class="ent-timeline-year">2024</div>
+          <div class="ent-timeline-node"></div>
+          <div class="ent-timeline-card">
+            <h3>Series A & DevSecOps</h3>
+            <p>Raised $15M to expand our engineering teams and launch our proprietary DevSecOps platform for highly regulated industries.</p>
+          </div>
+        </div>
+
+        <div class="ent-timeline-row reveal-up" style="transition-delay:0.2s;">
+          <div class="ent-timeline-year">2025</div>
+          <div class="ent-timeline-node"></div>
+          <div class="ent-timeline-card">
+            <h3>Global Expansion</h3>
+            <p>Opened our new headquarters in Chennai, India and scaled our infrastructure to support Fortune 500 clients worldwide.</p>
+          </div>
+        </div>
+
+        <div class="ent-timeline-row reveal-up" style="transition-delay:0.3s;">
+          <div class="ent-timeline-year">2026</div>
+          <div class="ent-timeline-node"></div>
+          <div class="ent-timeline-card">
+            <h3>AI Orchestration Engine</h3>
+            <p>Pioneering the future of predictive scaling and intelligent cloud orchestration with our state-of-the-art AI integration.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════ TECH PARTNERS ════════════════════ -->
+    <div class="home-section">
+      <div style="text-align:center;margin-bottom:3rem;">
+        <div class="sec-label" style="justify-content:center;"><span></span>Technology Partners<span></span></div>
+        <h2 class="sec-title" style="margin:0 auto;">We build on the best</h2>
+      </div>
+      <div class="pro-logo-marquee-wrapper reveal-up">
+        <div class="pro-logo-marquee-track">
+          <!-- First set of logos -->
+          <div class="partner-logo">AWS</div>
+          <div class="partner-logo">GCP</div>
+          <div class="partner-logo">AZURE</div>
+          <div class="partner-logo">KUBERNETES</div>
+          <div class="partner-logo">SNOWFLAKE</div>
+          <div class="partner-logo">DATADOG</div>
+          <div class="partner-logo">CLOUDFLARE</div>
+          <div class="partner-logo">STRIPE</div>
+          <!-- Duplicated set for seamless looping -->
+          <div class="partner-logo">AWS</div>
+          <div class="partner-logo">GCP</div>
+          <div class="partner-logo">AZURE</div>
+          <div class="partner-logo">KUBERNETES</div>
+          <div class="partner-logo">SNOWFLAKE</div>
+          <div class="partner-logo">DATADOG</div>
+          <div class="partner-logo">CLOUDFLARE</div>
+          <div class="partner-logo">STRIPE</div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- Footer Placeholder -->
+    <div id="footer-placeholder"></div>
+    <script src="footer.js"></script>
+
+  </div>
+
+  <script src="main.js"></script>
+  <script src="mobile-menu.js"></script>
+</body>
+</html>
